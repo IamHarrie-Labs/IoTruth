@@ -1,0 +1,235 @@
+% SafeIoT Hackathon submission (Track 2). Compile with pdfLaTeX (e.g. on Overleaf).
+% Limit: 5 pages double-column ACM, plus up to 2 pages of references/appendix.
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{What Actually Shipped? Verifying Firmware Cryptography Claims Against the Build's Own Ground Truth}
+
+% TODO: replace with your name, affiliation and email.
+\author{Author Name}
+\affiliation{\institution{Affiliation}\country{Country}}
+\email{email@example.com}
+
+\begin{abstract}
+Post-quantum migration, the EU Cyber Resilience Act and procurement rules all assume that vendors can say which
+cryptography is inside a product. For microcontroller-class IoT firmware, which ships as a stripped binary, a
+buyer has no practical way to check that statement. We present IoTruth, which recovers a
+cryptographic inventory from stripped ESP32-family images, reports each finding with a byte offset, and verifies
+declared SBOM, CBOM and AI-BOM claims against it. Its accuracy is measured against ground truth that nobody
+annotated by hand: the linker map produced by the same build. On 21 held-out official Tasmota images spanning
+nine chip variants, with all rules frozen beforehand, IoTruth reaches 0.964 precision and 0.863
+recall. The measurement also exposes what static inventory cannot see: every miss is a table-free, side-channel
+resistant AES-GCM implementation. Every image links between three and five independent cryptographic stacks, and
+16 of 21 embed Matter development attestation certificates.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+A cryptography bill of materials (CBOM) lists the algorithms, certificates and protocols a product uses. It is
+the starting point for finding quantum-vulnerable public-key cryptography before the deprecation dates NIST has
+proposed~\cite{nist8547}. A CBOM supplied by a vendor is, however, a claim. For a server application it can be
+checked against source code or a package database. An IoT device offers neither: its firmware is one statically
+linked, stripped image in which libraries leave no names behind.
+
+We ask three questions. (Q1) How much of the cryptography in a stripped microcontroller image can be recovered
+without symbols? (Q2) Where exactly does recovery fail? (Q3) What do the recovered inventories reveal that a
+declared BOM would hide?
+
+Answering Q1 and Q2 requires ground truth that is independent of the tool. Evaluations of BOM tools often rely
+on hand-labelled or generated test sets. We instead use an artefact every embedded build already produces: the
+GNU~ld \emph{linker map}, which records each object file section that survived garbage collection, the address it
+was placed at, the sections that were discarded, and the references into mask ROM.
+
+\paragraph{Contributions.}
+(1)~An analyzer for stripped ESP32-family images (Xtensa and RISC-V) that recovers algorithms, certificates and
+cipher-suite lists with byte-level evidence and graded verdicts.
+(2)~A method for deriving crypto ground truth from linker maps that distinguishes implemented, wrapper-only,
+ROM-backed and discarded algorithms.
+(3)~Verification rules that test declared SBOM, CBOM and AI-BOM claims, and report \emph{unverifiable} rather
+than \emph{violation} when the tool could not have seen the evidence.
+(4)~An evaluation on real product firmware, reproducible from pinned public downloads.
+
+\section{Background and Related Work}
+Locating cryptography by its constant tables is long established; the findcrypt family of IDA, Ghidra and YARA
+rules is the common baseline~\cite{findcrypt}. Where's Crypto? identifies proprietary ciphers by data-flow
+structure on ARM binaries~\cite{wherescrypto}. CryptoREX analyses misuse of cryptographic APIs in Linux-based
+IoT firmware~\cite{cryptorex}. CBOMkit generates CBOMs from source code and container images~\cite{cbomkit}.
+JBomAudit checks Java SBOMs against shipped artefacts~\cite{jbomaudit}, the same ``declared versus actual''
+question we ask for firmware cryptography. Public work contemporary with ours scans stripped Linux binaries for
+crypto constants~\cite{cbomscanner}, and uses linker maps as truth for SBOM component
+benchmarks~\cite{cresbench}. We do not claim novelty for either idea in isolation. To our knowledge, they have
+not been combined to grade cryptographic inventories of raw, stripped microcontroller application images.
+
+\section{Verification Model}
+\textbf{Inputs.} A firmware image, and any of a declared SBOM, CBOM and AI-BOM in CycloneDX form. A linker map
+is optional; when present it measures completeness for that image.
+
+\textbf{Adversary.} A supplier whose BOM is wrong through error or omission: an unlisted library, an algorithm
+that is listed but was removed by the linker, a weak primitive left in by a dependency, or an integrity claim
+for a model or update that no code in the image could perform. We do not consider a supplier who deliberately
+obfuscates constants or encrypts flash.
+
+\textbf{Checks.} Table~\ref{tab:rules} groups them. A declared algorithm that is not found is a violation only
+if its implementation would have left constants in the image. If the chip can run it in hardware or ROM, or the
+algorithm has no distinctive constants (RSA, HMAC), the verdict is \emph{unverifiable} with the reason.
+
+\begin{table}[t]
+\caption{Verification checks}\label{tab:rules}
+\small
+\begin{tabular}{ll}
+\toprule
+Class & Checks \\
+\midrule
+CBOM consistency & undeclared algorithm; phantom claim \\
+SBOM consistency & undeclared cryptographic library \\
+AI-BOM consistency & integrity claim without the primitive \\
+Weak cryptography & MD5, SHA-1, DES, RC4; weak TLS suites \\
+Certificates and keys & expired; RSA $<$2048; weak signature; \\
+ & Matter test credential; embedded private key \\
+Migration & quantum-vulnerable public key only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Design}
+\textbf{Preprocessing.} ESP application images are split into segments with their load addresses; factory flash
+dumps are resolved through the partition table.
+
+\textbf{Detectors.} (a)~Byte-exact constant tables: AES S-boxes and T-tables, SHA-1/SHA-2 constants, MD5, DES,
+ChaCha20, the NTT tables of ML-KEM and ML-DSA, and elliptic-curve domain parameters. All values are computed
+from their definitions or taken from a reference library at load time and self-tested, so a typing error cannot
+silently create a false negative. (b)~Constants scattered through literal pools (Xtensa, ARM). (c)~Constants
+rebuilt from split instruction immediates (RISC-V \texttt{lui}/\texttt{addi}, Thumb-2 \texttt{movw}/\texttt{movt}),
+which never appear as contiguous bytes. (d)~TLS cipher-suite identifier lists, DER object identifiers, and
+embedded X.509 certificates and private keys.
+
+\textbf{Fusion.} \emph{Confirmed} requires two independent implementation signals; a single signal is
+\emph{needs review}; an algorithm seen only in an object identifier, certificate or suite list is
+\emph{referenced}, and is not counted as implemented. The number of distinct copies of a table gives a lower
+bound on how many implementations are linked.
+
+\textbf{Output.} A CycloneDX 1.6 CBOM whose components carry offsets as evidence~\cite{cyclonedx}, a findings
+file and a readable report.
+
+\section{Ground Truth From the Build}
+We parse the linker map into input sections and classify each by object and section name, and for link-time
+optimised (LTO) partitions by their global symbols. Non-loaded sections are ignored. Each algorithm receives one
+status: \emph{core-linked} (code or tables implementing it are in the image), \emph{wrapper-only} (only callers
+such as HMAC glue), \emph{ROM-backed} or \emph{hardware-backed}, \emph{discarded} (compiled, then removed by the
+linker), or \emph{absent}.
+
+Scoring is per algorithm per image over algorithms that have distinctive constants. Detecting a core-linked
+algorithm is a true positive and missing it a false negative. Reporting any other status as implemented is a
+false positive. The mapping from object names to algorithms is a set of name rules; its errors are a threat to
+validity that we discuss below.
+
+\section{Evaluation}
+\subsection{Setup}
+Tasmota is a widely used open-source firmware for ESP-based smart plugs, lights and sensors, and publishes a
+linker map beside each release binary~\cite{tasmota}. We selected 23 images: releases 15.0.1, 15.2.0, 15.6.0 and
+16.0.0, covering ESP32, S2, S3, C2, C3, C5, C6, C61 and P4, and feature variants including Bluetooth, camera,
+display, Zigbee bridge and minimal recovery (``safeboot'') builds. Detection and truth rules were developed on
+two images (16.0.0 ESP32 and ESP32-C3). We then recorded the hashes of those source files and only afterwards
+downloaded the remaining 21.
+
+Baselines are the findcrypt YARA rules and a matcher for algorithm names in printable strings.
+
+\subsection{Recovery (Q1)}
+\begin{table}[t]
+\caption{Held-out results, 21 images}\label{tab:main}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & TP & FP & FN & P & R & F1 \\
+\midrule
+IoTruth & 132 & 5 & 21 & .964 & .863 & .910 \\
+\quad byte tables only & 131 & 5 & 22 & .963 & .856 & .907 \\
+findcrypt YARA & 73 & 2 & 80 & .973 & .477 & .640 \\
+name strings & 74 & 62 & 79 & .544 & .484 & .512 \\
+\midrule
+\multicolumn{7}{l}{\emph{Only algorithms findcrypt has rules for}} \\
+IoTruth & 74 & 0 & 0 & 1.000 & 1.000 & 1.000 \\
+findcrypt YARA & 73 & 2 & 1 & .973 & .986 & .980 \\
+name strings & 53 & 43 & 21 & .552 & .716 & .624 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} shows the result. The lower half matters for interpreting the upper: on classic symmetric
+and hash algorithms, findcrypt is already close to complete. The overall gap comes from elliptic-curve
+parameters, which are the part of an inventory that post-quantum migration needs most. The literal-pool and
+immediate detectors added little on this corpus (one additional true positive), because the linked libraries
+keep their constants in tables. Precision and recall were .976/.870 on 12 Xtensa images and .945/.852 on 9
+RISC-V images. Analysis took 6.1\,s per image on a laptop.
+
+\subsection{Where recovery fails (Q2)}
+\textbf{All 21 false negatives are AES-GCM.} The linker maps show GHASH code in every image, but the
+constant-time implementation computes it with ordinary multiplications and shifts, with no table to find. This is
+a structural limit: the better an implementation resists cache-timing attacks, the less a constant-based
+inventory sees of it.
+
+\textbf{All five false positives are curve parameters in the two safeboot builds.} Their LTO partitions retain no
+symbol names, so the truth derivation marks the curves absent or discarded. The matched byte strings are 24-byte
+sequences of curve orders and generator coordinates, which are very unlikely to occur by chance, so we believe
+these are errors in the ground truth. We count them as false positives because the rules were frozen.
+
+\textbf{Attribution.} Across 667 detector hits, the section containing a hit named the correct algorithm in
+99.4\% of cases where the section name was preserved. 46\% of hits fell in LTO partitions, where attribution by
+neighbouring symbols was correct only 70.2\% of the time. Link-time optimisation substantially weakens the
+evidence a build can give about its own contents.
+
+\subsection{What the inventories reveal (Q3)}
+\textbf{Several stacks per device.} Every held-out image links at least three independent cryptographic stacks
+(mean 4.5, maximum 5) among BearSSL, mbedTLS, wolfSSL, wpa\_supplicant, the vendor Wi-Fi library and the
+Bluetooth stack. A migration or a vulnerability fix applied to the ``TLS library'' reaches only one.
+
+\textbf{Test credentials.} 16 of 21 images embed Matter \emph{development} device attestation and intermediate
+certificates under the test vendor ID \texttt{0xFFF1}. This is expected for an uncertified open-source Matter
+implementation, but no declared BOM would reveal it, and the same check applied to a product that claims
+certification would be significant.
+
+\textbf{Claims against a build.} In our demonstration we check an \emph{illustrative} vendor declaration against
+the 16.0.0 ESP32 image. The tool reports two undeclared libraries and undeclared MD5, SHA-1, P-384 and P-521;
+shows that a declared ChaCha20-Poly1305 was compiled and then removed by the linker; and marks AES-GCM as
+supported only by the build map.
+
+\section{Limitations}
+The corpus is one firmware project: its variants share libraries, so the 21 images are not 21 independent
+samples, and results may not carry over to vendor firmware. Ground truth depends on name-based rules that we
+wrote, and is weakest under LTO. Presence in the image does not show that an algorithm is used or reachable.
+Hardware engines, ROM code and table-free implementations are invisible. Encrypted flash cannot be analysed.
+RSA has no distinctive constants and is only reported as referenced.
+
+\section{Conclusion}
+A firmware build already records what it shipped. Using that record as a referee turns a cryptography inventory
+from a claim into a measurement, including a measurement of its own blind spots. Procurement and conformance
+schemes could ask vendors for the linker map, or a signed digest of it, alongside the CBOM.
+
+\section*{Availability and Ethics}
+Code, corpus manifests with pinned checksums, and all results are released under the MIT license. We analysed
+only publicly released open-source firmware. The tool records the location of any private key it finds but never
+copies key material into its output.
+
+\bibliographystyle{ACM-Reference-Format}
+\begin{thebibliography}{10}
+\bibitem{nist8547} National Institute of Standards and Technology. Transition to Post-Quantum Cryptography
+Standards. NIST IR 8547 (Initial Public Draft), 2024. \url{https://csrc.nist.gov/pubs/ir/8547/ipd}
+\bibitem{findcrypt} polymorf. findcrypt-yara. \url{https://github.com/polymorf/findcrypt-yara}
+\bibitem{wherescrypto} C. Meijer, V. Moonsamy, and J. Wetzels. Where's Crypto?: Automated Identification and
+Classification of Proprietary Cryptographic Primitives in Binary Code. USENIX Security, 2021.
+\bibitem{cryptorex} L. Zhang, J. Chen, W. Diao, S. Guo, J. Weng, and K. Zhang. CryptoREX: Large-scale Analysis of
+Cryptographic Misuse in IoT Devices. RAID, 2019.
+\bibitem{cbomkit} CBOMkit. \url{https://github.com/cbomkit/cbomkit-theia}
+\bibitem{jbomaudit} Y. Xiao, D. Kirat, D. L. Schales, J. Jang, L. Xing, and X. Liao. JBomAudit: Assessing the Landscape, Compliance, and Security
+Implications of Java SBOMs. NDSS, 2025.
+\bibitem{cbomscanner} cbom-binary-scanner. \url{https://github.com/RajeshwariMughilan-QC/cbom-binary-scanner}
+\bibitem{cresbench} cres-intelligence. firmware-sbom-benchmark.
+\url{https://github.com/cres-intelligence/firmware-sbom-benchmark}
+\bibitem{cyclonedx} OWASP CycloneDX Specification 1.6. \url{https://cyclonedx.org/specification/overview/}
+\bibitem{tasmota} Tasmota. \url{https://github.com/arendst/Tasmota/releases}
+\end{thebibliography}
+
+\end{document}

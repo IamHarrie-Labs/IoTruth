@@ -1,0 +1,15 @@
+{
+  "frozen_at": "2026-12-10T21:14:21",
+  "development_images": [
+    "tasmota32 v16.0.0",
+    "tasmota32c3 v16.0.0"
+  ],
+  "note": "Detection and ground-truth rules were developed on the two images above only, then frozen before any held-out image was downloaded.",
+  "sha256": {
+    "consts.py": "a1aaaae6117d09c1ed5d45dca4bf0dd94313106da724977232093049383e5422",
+    "detect.py": "13298f1ba855046b3112990eddca57254f5602ab722adbc89a2c840777e2bfba",
+    "fuse.py": "f2b6e835cf22732fcdc2295cdf13c32eb745e7f37dc460823843b7a1ae27a24a",
+    "truth.py": "66029fa3638a9bc946df4183fe6c0cca90a5582409e3eb763760627c8493fb2e",
+    "evaluate.py": "9469f88280a3de37b825371235508aa856fd624c606f5e26e4e6b68596cd9ecd"
+  }
+}

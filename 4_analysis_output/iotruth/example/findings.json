@@ -1,0 +1,1351 @@
+{
+  "image": {
+    "path": "tasmota32.bin",
+    "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+    "format": "esp-app",
+    "arch": "xtensa",
+    "chip": "ESP32",
+    "size": 2234912,
+    "segments": [
+      {
+        "name": "seg0",
+        "file_off": 32,
+        "vaddr": "0x3f400020",
+        "size": 674308,
+        "executable": false
+      },
+      {
+        "name": "seg1",
+        "file_off": 674348,
+        "vaddr": "0x3ffbdb60",
+        "size": 23920,
+        "executable": false
+      },
+      {
+        "name": "seg2",
+        "file_off": 698276,
+        "vaddr": "0x40080000",
+        "size": 22644,
+        "executable": true
+      },
+      {
+        "name": "seg3",
+        "file_off": 720928,
+        "vaddr": "0x400d0020",
+        "size": 1445124,
+        "executable": true
+      },
+      {
+        "name": "seg4",
+        "file_off": 2166060,
+        "vaddr": "0x40085874",
+        "size": 68676,
+        "executable": true
+      },
+      {
+        "name": "seg5",
+        "file_off": 2234744,
+        "vaddr": "0x500011d4",
+        "size": 132,
+        "executable": null
+      }
+    ],
+    "app_desc": {
+      "secure_version": 0,
+      "version": "",
+      "project_name": "",
+      "time": "",
+      "date": "",
+      "idf_ver": "5.5.5",
+      "app_elf_sha256": "6b0703a88ba75914a9e937f29916756733fa086b3f7fdee40c570b78ff2f71b7"
+    },
+    "symbols": 0,
+    "notes": []
+  },
+  "inventory": {
+    "AES": {
+      "primitive": "AES",
+      "verdict": "CONFIRMED",
+      "implementations_min": 3,
+      "signals": [
+        "table"
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "detail": "inv_sbox",
+          "file_off": 54093,
+          "vaddr": "0x3f40d34d",
+          "length": 32,
+          "library": "LTO partition",
+          "object": "ccbWt2YX.ltrans11.ltrans.o",
+          "attribution": "lto-unattributable"
+        },
+        {
+          "kind": "table",
+          "detail": "sbox",
+          "file_off": 67288,
+          "vaddr": "0x3f4106d8",
+          "length": 32,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans18.ltrans.o",
+          "attribution": "lto-heuristic"
+        },
+        {
+          "kind": "table",
+          "detail": "sbox",
+          "file_off": 507392,
+          "vaddr": "0x3f47be00",
+          "length": 32,
+          "library": "LTO partition",
+          "object": "ccbWt2YX.ltrans24.ltrans.o",
+          "attribution": "lto-unattributable"
+        },
+        {
+          "kind": "table",
+          "detail": "inv_sbox",
+          "file_off": 660982,
+          "vaddr": "0x3f4a15f6",
+          "length": 32,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(aes-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "Td0/le",
+          "file_off": 661240,
+          "vaddr": "0x3f4a16f8",
+          "length": 32,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(aes-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "Td0rev/be",
+          "file_off": 661240,
+          "vaddr": "0x3f4a16f8",
+          "length": 32,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(aes-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "Te0/le",
+          "file_off": 662264,
+          "vaddr": "0x3f4a1af8",
+          "length": 32,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(aes-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "Te0rev/be",
+          "file_off": 662264,
+          "vaddr": "0x3f4a1af8",
+          "length": 32,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(aes-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "sbox",
+          "file_off": 663768,
+          "vaddr": "0x3f4a20d8",
+          "length": 32,
+          "library": "Bluetooth stack",
+          "object": "libbt.a(aes_encrypt.c.obj)",
+          "attribution": "exact"
+        }
+      ],
+      "evidence_count": 9,
+      "meta": {
+        "kind": "block-cipher",
+        "functions": [
+          "encrypt",
+          "decrypt"
+        ],
+        "quantum": "secure(128+)",
+        "status": "approved"
+      }
+    },
+    "SHA-256": {
+      "primitive": "SHA-256",
+      "verdict": "CONFIRMED",
+      "implementations_min": 3,
+      "signals": [
+        "literal",
+        "reference",
+        "table"
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "detail": "IV/le",
+          "file_off": 67612,
+          "vaddr": "0x3f41081c",
+          "length": 16,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans18.ltrans.o",
+          "attribution": "lto-heuristic"
+        },
+        {
+          "kind": "literal",
+          "detail": "IV: 6/8 words",
+          "file_off": 67612,
+          "vaddr": "0x3f41081c",
+          "length": 24,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans18.ltrans.o",
+          "attribution": "lto-heuristic"
+        },
+        {
+          "kind": "table",
+          "detail": "K/le",
+          "file_off": 67644,
+          "vaddr": "0x3f41083c",
+          "length": 32,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans18.ltrans.o",
+          "attribution": "lto-heuristic"
+        },
+        {
+          "kind": "literal",
+          "detail": "K: 12/64 words",
+          "file_off": 67644,
+          "vaddr": "0x3f41083c",
+          "length": 48,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans18.ltrans.o",
+          "attribution": "lto-heuristic"
+        },
+        {
+          "kind": "cert",
+          "detail": "1.3.6.1.4.1.37244.2.2=8000,1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev DAC 0xFFF1/0x8000",
+          "file_off": 411532,
+          "vaddr": "0x3f46478c",
+          "length": 493
+        },
+        {
+          "kind": "oid",
+          "detail": "ecdsa-with-SHA256",
+          "file_off": 411557,
+          "vaddr": "0x3f4647a5",
+          "length": 10
+        },
+        {
+          "kind": "oid",
+          "detail": "ecdsa-with-SHA256",
+          "file_off": 411940,
+          "vaddr": "0x3f464924",
+          "length": 10
+        },
+        {
+          "kind": "oid",
+          "detail": "id-sha256",
+          "file_off": 412087,
+          "vaddr": "0x3f4649b7",
+          "length": 11
+        },
+        {
+          "kind": "oid",
+          "detail": "id-sha256",
+          "file_off": 412501,
+          "vaddr": "0x3f464b55",
+          "length": 11
+        },
+        {
+          "kind": "oid",
+          "detail": "ecdsa-with-SHA256",
+          "file_off": 412514,
+          "vaddr": "0x3f464b62",
+          "length": 10
+        },
+        {
+          "kind": "cert",
+          "detail": "1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID",
+          "file_off": 412596,
+          "vaddr": "0x3f464bb4",
+          "length": 463
+        },
+        {
+          "kind": "oid",
+          "detail": "ecdsa-with-SHA256",
+          "file_off": 412621,
+          "vaddr": "0x3f464bcd",
+          "length": 10
+        },
+        {
+          "kind": "oid",
+          "detail": "ecdsa-with-SHA256",
+          "file_off": 412975,
+          "vaddr": "0x3f464d2f",
+          "length": 10
+        },
+        {
+          "kind": "oid",
+          "detail": "sha256WithRSAEncryption (raw)",
+          "file_off": 510036,
+          "vaddr": "0x3f47c854",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "id-sha256 (raw)",
+          "file_off": 510082,
+          "vaddr": "0x3f47c882",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "ecdsa-with-SHA256 (raw)",
+          "file_off": 510158,
+          "vaddr": "0x3f47c8ce",
+          "length": 8
+        },
+        {
+          "kind": "oid",
+          "detail": "sha256WithRSAEncryption (raw)",
+          "file_off": 513306,
+          "vaddr": "0x3f47d51a",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "ecdsa-with-SHA256 (raw)",
+          "file_off": 513382,
+          "vaddr": "0x3f47d566",
+          "length": 8
+        },
+        {
+          "kind": "oid",
+          "detail": "id-sha256 (raw)",
+          "file_off": 655209,
+          "vaddr": "0x3f49ff69",
+          "length": 9
+        },
+        {
+          "kind": "table",
+          "detail": "K/le",
+          "file_off": 663292,
+          "vaddr": "0x3f4a1efc",
+          "length": 32,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(sha256-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "literal",
+          "detail": "K: 12/64 words",
+          "file_off": 663292,
+          "vaddr": "0x3f4a1efc",
+          "length": 48,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(sha256-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "K/le",
+          "file_off": 667052,
+          "vaddr": "0x3f4a2dac",
+          "length": 32,
+          "library": "mbedTLS",
+          "object": "libmbedcrypto.a(sha256.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "IV/le",
+          "file_off": 1459392,
+          "vaddr": "0x401844c0",
+          "length": 16,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(sha256-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "literal",
+          "detail": "IV: 6/8 words",
+          "file_off": 1459392,
+          "vaddr": "0x401844c0",
+          "length": 24,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(sha256-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "IV/le",
+          "file_off": 1717968,
+          "vaddr": "0x401c36d0",
+          "length": 16,
+          "library": "mbedTLS",
+          "object": "libmbedcrypto.a(sha256.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "literal",
+          "detail": "IV: 6/8 words",
+          "file_off": 1717968,
+          "vaddr": "0x401c36d0",
+          "length": 24,
+          "library": "mbedTLS",
+          "object": "libmbedcrypto.a(sha256.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "IV/le",
+          "file_off": 1718000,
+          "vaddr": "0x401c36f0",
+          "length": 16,
+          "library": "mbedTLS",
+          "object": "libmbedcrypto.a(sha256.c.obj)",
+          "attribution": "exact"
+        }
+      ],
+      "evidence_count": 27,
+      "meta": {
+        "kind": "hash",
+        "functions": [
+          "digest"
+        ],
+        "quantum": "n/a",
+        "status": "approved"
+      }
+    },
+    "SHA-1": {
+      "primitive": "SHA-1",
+      "verdict": "CONFIRMED",
+      "implementations_min": 2,
+      "signals": [
+        "literal",
+        "reference",
+        "table"
+      ],
+      "evidence": [
+        {
+          "kind": "oid",
+          "detail": "sha1WithRSAEncryption (raw)",
+          "file_off": 510016,
+          "vaddr": "0x3f47c840",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "sha1WithRSAEncryption (raw)",
+          "file_off": 513286,
+          "vaddr": "0x3f47d506",
+          "length": 9
+        },
+        {
+          "kind": "literal",
+          "detail": "IV: 5/5 words",
+          "file_off": 513936,
+          "vaddr": "0x3f47d790",
+          "length": 20,
+          "library": "LTO partition",
+          "object": "ccbWt2YX.ltrans26.ltrans.o",
+          "attribution": "lto-unattributable"
+        },
+        {
+          "kind": "table",
+          "detail": "IV4/le",
+          "file_off": 513936,
+          "vaddr": "0x3f47d790",
+          "length": 16,
+          "library": "LTO partition",
+          "object": "ccbWt2YX.ltrans26.ltrans.o",
+          "attribution": "lto-unattributable"
+        },
+        {
+          "kind": "table",
+          "detail": "IV5/le",
+          "file_off": 513944,
+          "vaddr": "0x3f47d798",
+          "length": 12,
+          "library": "LTO partition",
+          "object": "ccbWt2YX.ltrans26.ltrans.o",
+          "attribution": "lto-unattributable"
+        },
+        {
+          "kind": "literal",
+          "detail": "K: 4/4 words",
+          "file_off": 1459424,
+          "vaddr": "0x401844e0",
+          "length": 16,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(sha1-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "literal",
+          "detail": "IV: 5/5 words",
+          "file_off": 1459452,
+          "vaddr": "0x401844fc",
+          "length": 20,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(sha1-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "IV4/le",
+          "file_off": 1459452,
+          "vaddr": "0x401844fc",
+          "length": 16,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(sha1-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "IV5/le",
+          "file_off": 1459460,
+          "vaddr": "0x40184504",
+          "length": 12,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(sha1-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "IV4/le",
+          "file_off": 1717876,
+          "vaddr": "0x401c3674",
+          "length": 16,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(md5-internal.c.obj)",
+          "attribution": "exact"
+        }
+      ],
+      "evidence_count": 10,
+      "meta": {
+        "kind": "hash",
+        "functions": [
+          "digest"
+        ],
+        "quantum": "n/a",
+        "status": "deprecated"
+      }
+    },
+    "MD5": {
+      "primitive": "MD5",
+      "verdict": "CONFIRMED",
+      "implementations_min": 1,
+      "signals": [
+        "literal",
+        "table"
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "detail": "IV4/le",
+          "file_off": 513936,
+          "vaddr": "0x3f47d790",
+          "length": 16,
+          "library": "LTO partition",
+          "object": "ccbWt2YX.ltrans26.ltrans.o",
+          "attribution": "lto-unattributable"
+        },
+        {
+          "kind": "table",
+          "detail": "IV4/le",
+          "file_off": 1459452,
+          "vaddr": "0x401844fc",
+          "length": 16,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(sha1-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "T/le",
+          "file_off": 1717620,
+          "vaddr": "0x401c3574",
+          "length": 32,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(md5-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "literal",
+          "detail": "T: 12/64 words",
+          "file_off": 1717620,
+          "vaddr": "0x401c3574",
+          "length": 48,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(md5-internal.c.obj)",
+          "attribution": "exact"
+        },
+        {
+          "kind": "table",
+          "detail": "IV4/le",
+          "file_off": 1717876,
+          "vaddr": "0x401c3674",
+          "length": 16,
+          "library": "wpa_supplicant",
+          "object": "libwpa_supplicant.a(md5-internal.c.obj)",
+          "attribution": "exact"
+        }
+      ],
+      "evidence_count": 5,
+      "meta": {
+        "kind": "hash",
+        "functions": [
+          "digest"
+        ],
+        "quantum": "n/a",
+        "status": "disallowed"
+      }
+    },
+    "ECC-P-256": {
+      "primitive": "ECC-P-256",
+      "verdict": "CONFIRMED",
+      "implementations_min": 2,
+      "signals": [
+        "reference",
+        "table"
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "detail": "gx/be",
+          "file_off": 64809,
+          "vaddr": "0x3f40fd29",
+          "length": 24,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans17.ltrans.o",
+          "attribution": "lto-heuristic"
+        },
+        {
+          "kind": "table",
+          "detail": "n/be",
+          "file_off": 64873,
+          "vaddr": "0x3f40fd69",
+          "length": 24,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans17.ltrans.o",
+          "attribution": "lto-heuristic"
+        },
+        {
+          "kind": "table",
+          "detail": "gx/le",
+          "file_off": 64972,
+          "vaddr": "0x3f40fdcc",
+          "length": 24,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans17.ltrans.o",
+          "attribution": "lto-heuristic"
+        },
+        {
+          "kind": "cert",
+          "detail": "1.3.6.1.4.1.37244.2.2=8000,1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev DAC 0xFFF1/0x8000",
+          "file_off": 411532,
+          "vaddr": "0x3f46478c",
+          "length": 493
+        },
+        {
+          "kind": "oid",
+          "detail": "prime256v1",
+          "file_off": 411762,
+          "vaddr": "0x3f464872",
+          "length": 10
+        },
+        {
+          "kind": "cert",
+          "detail": "1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID",
+          "file_off": 412596,
+          "vaddr": "0x3f464bb4",
+          "length": 463
+        },
+        {
+          "kind": "oid",
+          "detail": "prime256v1",
+          "file_off": 412791,
+          "vaddr": "0x3f464c77",
+          "length": 10
+        },
+        {
+          "kind": "oid",
+          "detail": "prime256v1 (raw)",
+          "file_off": 510120,
+          "vaddr": "0x3f47c8a8",
+          "length": 8
+        },
+        {
+          "kind": "oid",
+          "detail": "prime256v1 (raw)",
+          "file_off": 513344,
+          "vaddr": "0x3f47d540",
+          "length": 8
+        }
+      ],
+      "evidence_count": 9,
+      "meta": {
+        "kind": "key-agree/signature",
+        "functions": [
+          "keyagree",
+          "sign",
+          "verify"
+        ],
+        "quantum": "quantum-vulnerable",
+        "status": "approved"
+      }
+    },
+    "ECC-P-384": {
+      "primitive": "ECC-P-384",
+      "verdict": "CONFIRMED",
+      "implementations_min": 1,
+      "signals": [
+        "table"
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "detail": "gx/be",
+          "file_off": 64680,
+          "vaddr": "0x3f40fca8",
+          "length": 24,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans17.ltrans.o",
+          "attribution": "lto-heuristic"
+        },
+        {
+          "kind": "table",
+          "detail": "n/be",
+          "file_off": 64776,
+          "vaddr": "0x3f40fd08",
+          "length": 24,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans17.ltrans.o",
+          "attribution": "lto-heuristic"
+        }
+      ],
+      "evidence_count": 2,
+      "meta": {
+        "kind": "key-agree/signature",
+        "functions": [
+          "keyagree",
+          "sign",
+          "verify"
+        ],
+        "quantum": "quantum-vulnerable",
+        "status": "approved"
+      }
+    },
+    "ECC-P-521": {
+      "primitive": "ECC-P-521",
+      "verdict": "CONFIRMED",
+      "implementations_min": 1,
+      "signals": [
+        "table"
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "detail": "gx/be",
+          "file_off": 64499,
+          "vaddr": "0x3f40fbf3",
+          "length": 24,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans17.ltrans.o",
+          "attribution": "lto-heuristic"
+        },
+        {
+          "kind": "table",
+          "detail": "n/be",
+          "file_off": 64631,
+          "vaddr": "0x3f40fc77",
+          "length": 24,
+          "library": "BearSSL",
+          "object": "ccbWt2YX.ltrans17.ltrans.o",
+          "attribution": "lto-heuristic"
+        }
+      ],
+      "evidence_count": 2,
+      "meta": {
+        "kind": "key-agree/signature",
+        "functions": [
+          "keyagree",
+          "sign",
+          "verify"
+        ],
+        "quantum": "quantum-vulnerable",
+        "status": "approved"
+      }
+    },
+    "RSA": {
+      "primitive": "RSA",
+      "verdict": "REFERENCED",
+      "implementations_min": 0,
+      "signals": [
+        "reference"
+      ],
+      "evidence": [
+        {
+          "kind": "oid",
+          "detail": "rsaEncryption (raw)",
+          "file_off": 510006,
+          "vaddr": "0x3f47c836",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "rsaEncryption (raw)",
+          "file_off": 513276,
+          "vaddr": "0x3f47d4fc",
+          "length": 9
+        }
+      ],
+      "evidence_count": 2,
+      "meta": {
+        "kind": "pke/signature",
+        "functions": [
+          "sign",
+          "verify",
+          "encrypt"
+        ],
+        "quantum": "quantum-vulnerable",
+        "status": "approved(2048+)"
+      }
+    },
+    "SHA-512": {
+      "primitive": "SHA-512",
+      "verdict": "REFERENCED",
+      "implementations_min": 0,
+      "signals": [
+        "reference"
+      ],
+      "evidence": [
+        {
+          "kind": "oid",
+          "detail": "sha384WithRSAEncryption (raw)",
+          "file_off": 510046,
+          "vaddr": "0x3f47c85e",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "sha512WithRSAEncryption (raw)",
+          "file_off": 510056,
+          "vaddr": "0x3f47c868",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "id-sha384 (raw)",
+          "file_off": 510092,
+          "vaddr": "0x3f47c88c",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "id-sha512 (raw)",
+          "file_off": 510102,
+          "vaddr": "0x3f47c896",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "ecdsa-with-SHA384 (raw)",
+          "file_off": 510167,
+          "vaddr": "0x3f47c8d7",
+          "length": 8
+        },
+        {
+          "kind": "oid",
+          "detail": "sha384WithRSAEncryption (raw)",
+          "file_off": 513316,
+          "vaddr": "0x3f47d524",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "sha512WithRSAEncryption (raw)",
+          "file_off": 513326,
+          "vaddr": "0x3f47d52e",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "ecdsa-with-SHA384 (raw)",
+          "file_off": 513391,
+          "vaddr": "0x3f47d56f",
+          "length": 8
+        },
+        {
+          "kind": "oid",
+          "detail": "id-sha384 (raw)",
+          "file_off": 655220,
+          "vaddr": "0x3f49ff74",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "id-sha512 (raw)",
+          "file_off": 655231,
+          "vaddr": "0x3f49ff7f",
+          "length": 9
+        }
+      ],
+      "evidence_count": 10,
+      "meta": {
+        "kind": "hash",
+        "functions": [
+          "digest"
+        ],
+        "quantum": "n/a",
+        "status": "approved"
+      }
+    },
+    "ECC": {
+      "primitive": "ECC",
+      "verdict": "REFERENCED",
+      "implementations_min": 0,
+      "signals": [
+        "reference"
+      ],
+      "evidence": [
+        {
+          "kind": "oid",
+          "detail": "ecPublicKey",
+          "file_off": 411753,
+          "vaddr": "0x3f464869",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "ecPublicKey",
+          "file_off": 412782,
+          "vaddr": "0x3f464c6e",
+          "length": 9
+        },
+        {
+          "kind": "oid",
+          "detail": "ecPublicKey (raw)",
+          "file_off": 510112,
+          "vaddr": "0x3f47c8a0",
+          "length": 7
+        },
+        {
+          "kind": "oid",
+          "detail": "ecPublicKey (raw)",
+          "file_off": 513336,
+          "vaddr": "0x3f47d538",
+          "length": 7
+        }
+      ],
+      "evidence_count": 4,
+      "meta": {}
+    }
+  },
+  "certificates": [
+    {
+      "subject": "1.3.6.1.4.1.37244.2.2=8000,1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev DAC 0xFFF1/0x8000",
+      "issuer": "1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID",
+      "self_signed": false,
+      "not_before": "2022-02-05T00:00:00+00:00",
+      "not_after": "9999-12-31T23:59:59+00:00",
+      "expired": false,
+      "key_type": "EC secp256r1",
+      "key_bits": 256,
+      "signature_hash": "SHA-256",
+      "matter": true,
+      "format": "DER",
+      "file_off": 411532,
+      "length": 493,
+      "vaddr": 1061570444,
+      "primitives": [
+        "ECC-P-256",
+        "SHA-256"
+      ]
+    },
+    {
+      "subject": "1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID",
+      "issuer": "1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Test PAA",
+      "self_signed": false,
+      "not_before": "2022-02-05T00:00:00+00:00",
+      "not_after": "9999-12-31T23:59:59+00:00",
+      "expired": false,
+      "key_type": "EC secp256r1",
+      "key_bits": 256,
+      "signature_hash": "SHA-256",
+      "matter": true,
+      "format": "DER",
+      "file_off": 412596,
+      "length": 463,
+      "vaddr": 1061571508,
+      "primitives": [
+        "ECC-P-256",
+        "SHA-256"
+      ]
+    }
+  ],
+  "private_keys": [],
+  "tls_suites": [],
+  "completeness": {
+    "linked_constant_bearing": [
+      "AES",
+      "AES-GCM",
+      "ECC-P-256",
+      "ECC-P-384",
+      "ECC-P-521",
+      "MD5",
+      "SHA-1",
+      "SHA-256"
+    ],
+    "found": [
+      "AES",
+      "ECC-P-256",
+      "ECC-P-384",
+      "ECC-P-521",
+      "MD5",
+      "SHA-1",
+      "SHA-256"
+    ],
+    "missed": [
+      "AES-GCM"
+    ],
+    "ratio": 0.875,
+    "no_software_implementation": {},
+    "compiled_but_discarded": [
+      "ChaCha20",
+      "SHA-512"
+    ]
+  },
+  "truth": {
+    "MD5": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL",
+        "LTO partition",
+        "wpa_supplicant"
+      ]
+    },
+    "ECC-P-256": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL"
+      ]
+    },
+    "AES-CCM": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL",
+        "Wi-Fi blob",
+        "wpa_supplicant"
+      ]
+    },
+    "SHA-256": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL",
+        "bootloader_support",
+        "libesp_app_format.a",
+        "libesp_partition.a",
+        "mbedTLS",
+        "wpa_supplicant"
+      ]
+    },
+    "AES-GCM": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL"
+      ]
+    },
+    "AES": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL",
+        "Bluetooth stack",
+        "Wi-Fi blob",
+        "wpa_supplicant"
+      ]
+    },
+    "HMAC": {
+      "status": "wrapper-only",
+      "libraries": [
+        "BearSSL",
+        "Wi-Fi blob",
+        "wpa_supplicant"
+      ]
+    },
+    "ECC": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL"
+      ]
+    },
+    "RSA": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL",
+        "LTO partition",
+        "wolfSSL"
+      ]
+    },
+    "ECC-P-384": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL"
+      ]
+    },
+    "ECC-P-521": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL"
+      ]
+    },
+    "SHA-1": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL",
+        "wpa_supplicant"
+      ]
+    },
+    "DH": {
+      "status": "wrapper-only",
+      "libraries": [
+        "LTO partition",
+        "Wi-Fi blob"
+      ]
+    },
+    "CMAC": {
+      "status": "core-linked",
+      "libraries": [
+        "Bluetooth stack",
+        "Wi-Fi blob"
+      ]
+    },
+    "RC4": {
+      "status": "wrapper-only",
+      "libraries": [
+        "wpa_supplicant"
+      ]
+    },
+    "SHA-512": {
+      "status": "discarded",
+      "libraries": []
+    },
+    "ChaCha20": {
+      "status": "discarded",
+      "libraries": []
+    }
+  },
+  "libraries": {
+    "BearSSL": "linker-map",
+    "wpa_supplicant": "linker-map",
+    "mbedTLS": "linker-map"
+  },
+  "findings": [
+    {
+      "rule": "deprecated-primitive",
+      "severity": "high",
+      "verdict": "CONFIRMED",
+      "subject": "MD5",
+      "message": "MD5 is shipped. Linked by: BearSSL, wpa_supplicant. Check whether a protocol such as WPA2 requires it.",
+      "offsets": [
+        513936,
+        1459452,
+        1717620,
+        1717620,
+        1717876
+      ]
+    },
+    {
+      "rule": "matter-test-credential",
+      "severity": "high",
+      "verdict": "CONFIRMED",
+      "subject": "1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID",
+      "message": "Matter development/test attestation certificate (test vendor ID range) shipped in firmware.",
+      "offsets": [
+        412596
+      ]
+    },
+    {
+      "rule": "matter-test-credential",
+      "severity": "high",
+      "verdict": "CONFIRMED",
+      "subject": "1.3.6.1.4.1.37244.2.2=8000,1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev DAC 0xFFF1/0x8000",
+      "message": "Matter development/test attestation certificate (test vendor ID range) shipped in firmware.",
+      "offsets": [
+        411532
+      ]
+    },
+    {
+      "rule": "undeclared-crypto",
+      "severity": "high",
+      "verdict": "CONFIRMED",
+      "subject": "MD5",
+      "message": "MD5 is implemented in the image but missing from the declared CBOM.",
+      "offsets": [
+        513936,
+        1459452,
+        1717620,
+        1717620,
+        1717876
+      ]
+    },
+    {
+      "rule": "undeclared-crypto-library",
+      "severity": "high",
+      "verdict": "CONFIRMED",
+      "subject": "mbedTLS",
+      "message": "Crypto library mbedTLS is in the firmware (linker-map evidence) but not in the SBOM.",
+      "offsets": []
+    },
+    {
+      "rule": "undeclared-crypto-library",
+      "severity": "high",
+      "verdict": "CONFIRMED",
+      "subject": "wpa_supplicant",
+      "message": "Crypto library wpa_supplicant is in the firmware (linker-map evidence) but not in the SBOM.",
+      "offsets": []
+    },
+    {
+      "rule": "deprecated-primitive",
+      "severity": "medium",
+      "verdict": "CONFIRMED",
+      "subject": "SHA-1",
+      "message": "SHA-1 is shipped. Linked by: BearSSL, wpa_supplicant. Check whether a protocol such as WPA2 requires it.",
+      "offsets": [
+        510016,
+        513286,
+        513936,
+        513936,
+        513944
+      ]
+    },
+    {
+      "rule": "phantom-claim",
+      "severity": "medium",
+      "verdict": "CONFIRMED",
+      "subject": "ChaCha20",
+      "message": "'ChaCha20-Poly1305' is declared, but the build compiled it and the linker removed it: it did not ship.",
+      "offsets": []
+    },
+    {
+      "rule": "quantum-vulnerable-public-key",
+      "severity": "medium",
+      "verdict": "CONFIRMED",
+      "subject": "ECC, ECC-P-256, ECC-P-384, ECC-P-521, RSA",
+      "message": "Only quantum-vulnerable public-key algorithms found; no ML-KEM or ML-DSA implementation.",
+      "offsets": []
+    },
+    {
+      "rule": "undeclared-crypto",
+      "severity": "medium",
+      "verdict": "CONFIRMED",
+      "subject": "ECC-P-384",
+      "message": "ECC-P-384 is implemented in the image but missing from the declared CBOM.",
+      "offsets": [
+        64680,
+        64776
+      ]
+    },
+    {
+      "rule": "undeclared-crypto",
+      "severity": "medium",
+      "verdict": "CONFIRMED",
+      "subject": "ECC-P-521",
+      "message": "ECC-P-521 is implemented in the image but missing from the declared CBOM.",
+      "offsets": [
+        64499,
+        64631
+      ]
+    },
+    {
+      "rule": "undeclared-crypto",
+      "severity": "medium",
+      "verdict": "CONFIRMED",
+      "subject": "SHA-1",
+      "message": "SHA-1 is implemented in the image but missing from the declared CBOM.",
+      "offsets": [
+        510016,
+        513286,
+        513936,
+        513936,
+        513944
+      ]
+    },
+    {
+      "rule": "unsupported-integrity-claim",
+      "severity": "medium",
+      "verdict": "NEEDS_REVIEW",
+      "subject": "wake-word (hypothetical)",
+      "message": "Claimed 'Ed25519 signature', but no evidence of Curve25519.",
+      "offsets": []
+    },
+    {
+      "rule": "multiple-implementations",
+      "severity": "low",
+      "verdict": "CONFIRMED",
+      "subject": "AES",
+      "message": "At least 3 separate copies of AES constants: an upgrade or fix must reach each one.",
+      "offsets": [
+        54093,
+        67288,
+        507392,
+        660982,
+        661240
+      ]
+    },
+    {
+      "rule": "multiple-implementations",
+      "severity": "low",
+      "verdict": "CONFIRMED",
+      "subject": "ECC-P-256",
+      "message": "At least 2 separate copies of ECC-P-256 constants: an upgrade or fix must reach each one.",
+      "offsets": [
+        64809,
+        64873,
+        64972,
+        411532,
+        411762
+      ]
+    },
+    {
+      "rule": "multiple-implementations",
+      "severity": "low",
+      "verdict": "CONFIRMED",
+      "subject": "SHA-1",
+      "message": "At least 2 separate copies of SHA-1 constants: an upgrade or fix must reach each one.",
+      "offsets": [
+        510016,
+        513286,
+        513936,
+        513936,
+        513944
+      ]
+    },
+    {
+      "rule": "multiple-implementations",
+      "severity": "low",
+      "verdict": "CONFIRMED",
+      "subject": "SHA-256",
+      "message": "At least 3 separate copies of SHA-256 constants: an upgrade or fix must reach each one.",
+      "offsets": [
+        67612,
+        67612,
+        67644,
+        67644,
+        411532
+      ]
+    },
+    {
+      "rule": "claim-supported-by-build",
+      "severity": "info",
+      "verdict": "CONFIRMED",
+      "subject": "AES-GCM",
+      "message": "'AES-256-GCM' is declared and the linker map shows it shipped, although it has no constant tables to find in the stripped image.",
+      "offsets": []
+    }
+  ],
+  "runtime_seconds": 13.28
+}

@@ -1,0 +1,10 @@
+{
+  "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
+  "metadata": {"properties": [{"name": "note", "value": "Illustrative vendor declaration written for this demo; not published by any vendor."}]},
+  "components": [
+    {"type": "cryptographic-asset", "name": "AES-256-GCM", "cryptoProperties": {"assetType": "algorithm"}},
+    {"type": "cryptographic-asset", "name": "SHA-256", "cryptoProperties": {"assetType": "algorithm"}},
+    {"type": "cryptographic-asset", "name": "ECDSA-P256", "cryptoProperties": {"assetType": "algorithm"}},
+    {"type": "cryptographic-asset", "name": "ChaCha20-Poly1305", "cryptoProperties": {"assetType": "algorithm"}}
+  ]
+}

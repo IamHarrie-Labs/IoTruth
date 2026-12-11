@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+corpus_data/
+results/
+*.bin
+*.elf
+*.map
+*.map.gz
+!3_security_analysis/iotruth/tests/fixtures/**

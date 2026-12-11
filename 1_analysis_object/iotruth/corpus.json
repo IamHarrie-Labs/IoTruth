@@ -1,0 +1,189 @@
+{
+  "source": "https://github.com/arendst/Tasmota/releases (GPL-3.0 project; binaries are not redistributed here)",
+  "images": [
+    {
+      "id": "v16.0.0/tasmota32",
+      "release": "v16.0.0",
+      "name": "tasmota32",
+      "split": "dev",
+      "sha256_bin": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+      "sha256_map": "f24a2dc2cfedf122c27b3cdb52c91ce74d1b047eec1c2f4d12de2393d70e9b28"
+    },
+    {
+      "id": "v16.0.0/tasmota32c3",
+      "release": "v16.0.0",
+      "name": "tasmota32c3",
+      "split": "dev",
+      "sha256_bin": "42be8bc2add07ed845607d26ffd0eea8db8fa3194feb765c271ca1b23d670aba",
+      "sha256_map": "3ed210c45bfe2d5a480f8bc9435ead208ac1b67a42f32da1c9d0ee07c72f9497"
+    },
+    {
+      "id": "v16.0.0/tasmota32s2",
+      "release": "v16.0.0",
+      "name": "tasmota32s2",
+      "split": "heldout",
+      "sha256_bin": "bd7e7da6dc30b124fbacee53cbb8765b624b4f66b3b72a7c33b1c0c7afe34ac9",
+      "sha256_map": "de52f108e354912d18e6ec4672fa013f13ff08d14c774eb4ac89a0773afca384"
+    },
+    {
+      "id": "v16.0.0/tasmota32s3",
+      "release": "v16.0.0",
+      "name": "tasmota32s3",
+      "split": "heldout",
+      "sha256_bin": "f03716a14ce827952dbf4bfb629ecbc14ae01a2b48a2682e7896f613ca8a4263",
+      "sha256_map": "6a02e205f860db8a353ae68e9de331f96aad4f7979019105fe095821d5d776e2"
+    },
+    {
+      "id": "v16.0.0/tasmota32c2",
+      "release": "v16.0.0",
+      "name": "tasmota32c2",
+      "split": "heldout",
+      "sha256_bin": "329e03f80f335104fd537c77cd5c238e499c27c2bb28f8fc5cba9d92d2744003",
+      "sha256_map": "ade3c5decc6316157935f47bffbbc884dc4319954bb35a59a2c484698bf428c4"
+    },
+    {
+      "id": "v16.0.0/tasmota32c5",
+      "release": "v16.0.0",
+      "name": "tasmota32c5",
+      "split": "heldout",
+      "sha256_bin": "1441608726db7273eb2bb896e5e1acbf6aa99a871c16c9acc4794161c97467b2",
+      "sha256_map": "b128f52d6726cb6a75e9a6755283f74cffb276f0eb1a632411ad6e75f6696532"
+    },
+    {
+      "id": "v16.0.0/tasmota32c6",
+      "release": "v16.0.0",
+      "name": "tasmota32c6",
+      "split": "heldout",
+      "sha256_bin": "814902426090e20ced2287e9801180aebca474344c497980f0de246d694a9941",
+      "sha256_map": "125e4d0cadea453c995f9c99dee2fdb17b2bdbef63a2e552a1710d9b8b849fff"
+    },
+    {
+      "id": "v16.0.0/tasmota32c61",
+      "release": "v16.0.0",
+      "name": "tasmota32c61",
+      "split": "heldout",
+      "sha256_bin": "e42f68f0a0df6d6970a5c8e9bd73e0c9f6983e6edd20d5769a0ccb97ef876152",
+      "sha256_map": "e8d13d307709f87f11bdcbb55c03a2a00a51706a08c2de34af63067ba161a83e"
+    },
+    {
+      "id": "v16.0.0/tasmota32p4",
+      "release": "v16.0.0",
+      "name": "tasmota32p4",
+      "split": "heldout",
+      "sha256_bin": "31b9f1f1714e1e363b67a1b51a697d70eb6a161aefcca482ae57555188232b10",
+      "sha256_map": "15138e4aba5473775351006e14362860a0b19bb2417317459ad10f905cc61106"
+    },
+    {
+      "id": "v16.0.0/tasmota32solo1",
+      "release": "v16.0.0",
+      "name": "tasmota32solo1",
+      "split": "heldout",
+      "sha256_bin": "900b361ffb41745868494e0923b93836fd22e088684842dad890ec632f284f6c",
+      "sha256_map": "f3e2345b83708f25d629abd42b61627f7eb32db1281e0d403f4b086e6e1309ee"
+    },
+    {
+      "id": "v16.0.0/tasmota32-bluetooth",
+      "release": "v16.0.0",
+      "name": "tasmota32-bluetooth",
+      "split": "heldout",
+      "sha256_bin": "dde19a7b99bfbc5fa3490f66728417c0a2f1be83a383699bf595f5c80b993513",
+      "sha256_map": "4e426f2cd24dea8c3ac07ace41d923ef4ec7e1ba7d7d2213ee3da09587b1a53f"
+    },
+    {
+      "id": "v16.0.0/tasmota32-webcam",
+      "release": "v16.0.0",
+      "name": "tasmota32-webcam",
+      "split": "heldout",
+      "sha256_bin": "99cd01d3ce16ee11a4fe231380c507638618e4e1f9addbd28520b3b63339df23",
+      "sha256_map": "0dcfda1348056c29cb393c2472e3d27d7e8a0f593b9f7ca8a505be77b8eb2653"
+    },
+    {
+      "id": "v16.0.0/tasmota32-lvgl",
+      "release": "v16.0.0",
+      "name": "tasmota32-lvgl",
+      "split": "heldout",
+      "sha256_bin": "5128d82867685d4b80268ffed9c1a81110dc2064a176c02b399c04a3e6b1ba10",
+      "sha256_map": "64ccd2bb56067e794bf124d860402c8ce5ca140ad86b345eee319ba7ea13db47"
+    },
+    {
+      "id": "v16.0.0/tasmota32-safeboot",
+      "release": "v16.0.0",
+      "name": "tasmota32-safeboot",
+      "split": "heldout",
+      "sha256_bin": "202aa207f6e5f967529a1f241a851a4a1116ad5e95d850d14960f2f10711f4a0",
+      "sha256_map": "4295391eb1645ed0d47559ddd905564cc15630e9a7444534dc1846829071d2d5"
+    },
+    {
+      "id": "v16.0.0/tasmota32c3-safeboot",
+      "release": "v16.0.0",
+      "name": "tasmota32c3-safeboot",
+      "split": "heldout",
+      "sha256_bin": "93a103c9de4f537ce9d99d9e407ded690cf5324ba5b94fc7c789514a4aaae644",
+      "sha256_map": "7428c9045a9459a41e2ad88e8ad13b60111b956d98e61e061d67385309777f16"
+    },
+    {
+      "id": "v16.0.0/tasmota32-zbbrdgpro",
+      "release": "v16.0.0",
+      "name": "tasmota32-zbbrdgpro",
+      "split": "heldout",
+      "sha256_bin": "8cb6fdd86435d75f58e9ee155229e979ee36ee52af795cfa1e23d09cb275cc6d",
+      "sha256_map": "d0344151f523cc363b8f666e784bf1fb8d226c74fa025c2fba6532c99d9643a3"
+    },
+    {
+      "id": "v15.0.1/tasmota32",
+      "release": "v15.0.1",
+      "name": "tasmota32",
+      "split": "heldout",
+      "sha256_bin": "a94e5aa8ba4bf99b56d1eac9abec2d1e88499b90956fe539f6c1721e78925b1c",
+      "sha256_map": "7cf5f22e133c4e3e8f306d4eff0ab1db955fefe9e0562363d856772fd3e9c51c"
+    },
+    {
+      "id": "v15.0.1/tasmota32c3",
+      "release": "v15.0.1",
+      "name": "tasmota32c3",
+      "split": "heldout",
+      "sha256_bin": "dce8e41b0bf72b83433a35b2d7a5f0893ac43d3569025d3aaf0a3808bc6de496",
+      "sha256_map": "0ca0001db46f9b9a413a7a1fe5b918817ac88a116bebfa4acc3ba2f828c77a44"
+    },
+    {
+      "id": "v15.0.1/tasmota32s3",
+      "release": "v15.0.1",
+      "name": "tasmota32s3",
+      "split": "heldout",
+      "sha256_bin": "e98c0cc928ff21deb5686be4d2c81d6d1a5eb08919502f338ee540cfba77066d",
+      "sha256_map": "423be382ab8a07f108bf2d1ecd0c7bfb71c96e7c501a9fd08fe08f3d17cfbef9"
+    },
+    {
+      "id": "v15.6.0/tasmota32",
+      "release": "v15.6.0",
+      "name": "tasmota32",
+      "split": "heldout",
+      "sha256_bin": "5249c9b49e40c9fb96869f3fc573c3a00c9d99ea55997fd9117aaafbf7c0e7f3",
+      "sha256_map": "8ace92a0204c75e85ba3f8f808154110adb26f70e7f5dc26152cd8cbed390d7e"
+    },
+    {
+      "id": "v15.6.0/tasmota32c3",
+      "release": "v15.6.0",
+      "name": "tasmota32c3",
+      "split": "heldout",
+      "sha256_bin": "5991d11ad8f8b100b165974e81544594394df1d12d165012a42c002e1985cb1c",
+      "sha256_map": "377140ab8b21b3b38f97e8883950d35469951763f454c99a4cbf1195b3c60bef"
+    },
+    {
+      "id": "v15.2.0/tasmota32",
+      "release": "v15.2.0",
+      "name": "tasmota32",
+      "split": "heldout",
+      "sha256_bin": "c0d30ce97e59476e6d568b400eb1ca48919a55dd76a8760c7a7fcabfa2939c77",
+      "sha256_map": "f6bd694283ab25a8cafd0f9c48ad586397603eb986122bf5fcde41b08b14be30"
+    },
+    {
+      "id": "v15.2.0/tasmota32c3",
+      "release": "v15.2.0",
+      "name": "tasmota32c3",
+      "split": "heldout",
+      "sha256_bin": "7777d88fa778664b54625de91113afdbb77cd9f4c5d8de4a8aad10e0d57a3bc1",
+      "sha256_map": "35eedc954973b22a95e78b671c60c6de628f44b77ea7a48d888744f7423d5cfb"
+    }
+  ]
+}

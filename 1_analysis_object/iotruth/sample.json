@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/arendst/Tasmota/releases (GPL-3.0 project; binaries are not redistributed here)",
+  "images": [
+    {
+      "id": "v16.0.0/tasmota32",
+      "release": "v16.0.0",
+      "name": "tasmota32",
+      "split": "dev",
+      "sha256_bin": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
+      "sha256_map": "f24a2dc2cfedf122c27b3cdb52c91ce74d1b047eec1c2f4d12de2393d70e9b28"
+    }
+  ]
+}

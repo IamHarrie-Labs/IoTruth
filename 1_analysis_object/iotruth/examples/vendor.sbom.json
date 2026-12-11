@@ -1,0 +1,5 @@
+{
+  "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
+  "metadata": {"properties": [{"name": "note", "value": "Illustrative vendor declaration written for this demo; not published by any vendor."}]},
+  "components": [{"type": "library", "name": "bearssl", "version": "0.6"}]
+}

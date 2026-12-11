@@ -1,0 +1,824 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:2b2a44b0-219b-4305-9621-15e66fb4a075",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-10T20:22:21+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "iotruth",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "firmware",
+      "name": "tasmota32.bin",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 54093,
+            "additionalContext": "table: inv_sbox"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 67288,
+            "additionalContext": "table: sbox"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 507392,
+            "additionalContext": "table: sbox"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 660982,
+            "additionalContext": "table: inv_sbox"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 661240,
+            "additionalContext": "table: Td0/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 661240,
+            "additionalContext": "table: Td0rev/be"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 662264,
+            "additionalContext": "table: Te0/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 662264,
+            "additionalContext": "table: Te0rev/be"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 663768,
+            "additionalContext": "table: sbox"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:verdict",
+          "value": "CONFIRMED"
+        },
+        {
+          "name": "iotruth:implementationsLowerBound",
+          "value": "3"
+        },
+        {
+          "name": "iotruth:quantum",
+          "value": "secure(128+)"
+        },
+        {
+          "name": "iotruth:status",
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecc",
+      "name": "ECC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "cryptoFunctions": [
+            "unknown"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 411753,
+            "additionalContext": "oid: ecPublicKey"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 412782,
+            "additionalContext": "oid: ecPublicKey"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 510112,
+            "additionalContext": "oid: ecPublicKey (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513336,
+            "additionalContext": "oid: ecPublicKey (raw)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:verdict",
+          "value": "REFERENCED"
+        },
+        {
+          "name": "iotruth:implementationsLowerBound",
+          "value": "0"
+        },
+        {
+          "name": "iotruth:quantum",
+          "value": "unknown"
+        },
+        {
+          "name": "iotruth:status",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecc-p-256",
+      "name": "ECC-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keyderive",
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 64809,
+            "additionalContext": "table: gx/be"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 64873,
+            "additionalContext": "table: n/be"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 64972,
+            "additionalContext": "table: gx/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 411532,
+            "additionalContext": "cert: 1.3.6.1.4.1.37244.2.2=8000,1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev DAC 0xFFF1/0x8000"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 411762,
+            "additionalContext": "oid: prime256v1"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 412596,
+            "additionalContext": "cert: 1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 412791,
+            "additionalContext": "oid: prime256v1"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 510120,
+            "additionalContext": "oid: prime256v1 (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513344,
+            "additionalContext": "oid: prime256v1 (raw)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:verdict",
+          "value": "CONFIRMED"
+        },
+        {
+          "name": "iotruth:implementationsLowerBound",
+          "value": "2"
+        },
+        {
+          "name": "iotruth:quantum",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "iotruth:status",
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecc-p-384",
+      "name": "ECC-P-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keyderive",
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 64680,
+            "additionalContext": "table: gx/be"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 64776,
+            "additionalContext": "table: n/be"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:verdict",
+          "value": "CONFIRMED"
+        },
+        {
+          "name": "iotruth:implementationsLowerBound",
+          "value": "1"
+        },
+        {
+          "name": "iotruth:quantum",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "iotruth:status",
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecc-p-521",
+      "name": "ECC-P-521",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keyderive",
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 64499,
+            "additionalContext": "table: gx/be"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 64631,
+            "additionalContext": "table: n/be"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:verdict",
+          "value": "CONFIRMED"
+        },
+        {
+          "name": "iotruth:implementationsLowerBound",
+          "value": "1"
+        },
+        {
+          "name": "iotruth:quantum",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "iotruth:status",
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 513936,
+            "additionalContext": "table: IV4/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 1459452,
+            "additionalContext": "table: IV4/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 1717620,
+            "additionalContext": "table: T/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 1717620,
+            "additionalContext": "literal: T: 12/64 words"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 1717876,
+            "additionalContext": "table: IV4/le"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:verdict",
+          "value": "CONFIRMED"
+        },
+        {
+          "name": "iotruth:implementationsLowerBound",
+          "value": "1"
+        },
+        {
+          "name": "iotruth:quantum",
+          "value": "n/a"
+        },
+        {
+          "name": "iotruth:status",
+          "value": "disallowed"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "sign",
+            "verify",
+            "encrypt"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 510006,
+            "additionalContext": "oid: rsaEncryption (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513276,
+            "additionalContext": "oid: rsaEncryption (raw)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:verdict",
+          "value": "REFERENCED"
+        },
+        {
+          "name": "iotruth:implementationsLowerBound",
+          "value": "0"
+        },
+        {
+          "name": "iotruth:quantum",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "iotruth:status",
+          "value": "approved(2048+)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 510016,
+            "additionalContext": "oid: sha1WithRSAEncryption (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513286,
+            "additionalContext": "oid: sha1WithRSAEncryption (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513936,
+            "additionalContext": "literal: IV: 5/5 words"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513936,
+            "additionalContext": "table: IV4/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513944,
+            "additionalContext": "table: IV5/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 1459424,
+            "additionalContext": "literal: K: 4/4 words"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 1459452,
+            "additionalContext": "literal: IV: 5/5 words"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 1459452,
+            "additionalContext": "table: IV4/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 1459460,
+            "additionalContext": "table: IV5/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 1717876,
+            "additionalContext": "table: IV4/le"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:verdict",
+          "value": "CONFIRMED"
+        },
+        {
+          "name": "iotruth:implementationsLowerBound",
+          "value": "2"
+        },
+        {
+          "name": "iotruth:quantum",
+          "value": "n/a"
+        },
+        {
+          "name": "iotruth:status",
+          "value": "deprecated"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 67612,
+            "additionalContext": "table: IV/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 67612,
+            "additionalContext": "literal: IV: 6/8 words"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 67644,
+            "additionalContext": "table: K/le"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 67644,
+            "additionalContext": "literal: K: 12/64 words"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 411532,
+            "additionalContext": "cert: 1.3.6.1.4.1.37244.2.2=8000,1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev DAC 0xFFF1/0x8000"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 411557,
+            "additionalContext": "oid: ecdsa-with-SHA256"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 411940,
+            "additionalContext": "oid: ecdsa-with-SHA256"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 412087,
+            "additionalContext": "oid: id-sha256"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 412501,
+            "additionalContext": "oid: id-sha256"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 412514,
+            "additionalContext": "oid: ecdsa-with-SHA256"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 412596,
+            "additionalContext": "cert: 1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 412621,
+            "additionalContext": "oid: ecdsa-with-SHA256"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 412975,
+            "additionalContext": "oid: ecdsa-with-SHA256"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 510036,
+            "additionalContext": "oid: sha256WithRSAEncryption (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 510082,
+            "additionalContext": "oid: id-sha256 (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 510158,
+            "additionalContext": "oid: ecdsa-with-SHA256 (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513306,
+            "additionalContext": "oid: sha256WithRSAEncryption (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513382,
+            "additionalContext": "oid: ecdsa-with-SHA256 (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 655209,
+            "additionalContext": "oid: id-sha256 (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 663292,
+            "additionalContext": "table: K/le"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:verdict",
+          "value": "CONFIRMED"
+        },
+        {
+          "name": "iotruth:implementationsLowerBound",
+          "value": "3"
+        },
+        {
+          "name": "iotruth:quantum",
+          "value": "n/a"
+        },
+        {
+          "name": "iotruth:status",
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 510046,
+            "additionalContext": "oid: sha384WithRSAEncryption (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 510056,
+            "additionalContext": "oid: sha512WithRSAEncryption (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 510092,
+            "additionalContext": "oid: id-sha384 (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 510102,
+            "additionalContext": "oid: id-sha512 (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 510167,
+            "additionalContext": "oid: ecdsa-with-SHA384 (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513316,
+            "additionalContext": "oid: sha384WithRSAEncryption (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513326,
+            "additionalContext": "oid: sha512WithRSAEncryption (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 513391,
+            "additionalContext": "oid: ecdsa-with-SHA384 (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 655220,
+            "additionalContext": "oid: id-sha384 (raw)"
+          },
+          {
+            "location": "tasmota32.bin",
+            "offset": 655231,
+            "additionalContext": "oid: id-sha512 (raw)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:verdict",
+          "value": "REFERENCED"
+        },
+        {
+          "name": "iotruth:implementationsLowerBound",
+          "value": "0"
+        },
+        {
+          "name": "iotruth:quantum",
+          "value": "n/a"
+        },
+        {
+          "name": "iotruth:status",
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/0",
+      "name": "1.3.6.1.4.1.37244.2.2=8000,1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev DAC 0xFFF1/0x8000",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "1.3.6.1.4.1.37244.2.2=8000,1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev DAC 0xFFF1/0x8000",
+          "issuerName": "1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID",
+          "notValidBefore": "2022-02-05T00:00:00+00:00",
+          "notValidAfter": "9999-12-31T23:59:59+00:00",
+          "certificateFormat": "X.509"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 411532,
+            "additionalContext": "DER"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:publicKey",
+          "value": "EC secp256r1 256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/1",
+      "name": "1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID",
+          "issuerName": "1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Test PAA",
+          "notValidBefore": "2022-02-05T00:00:00+00:00",
+          "notValidAfter": "9999-12-31T23:59:59+00:00",
+          "certificateFormat": "X.509"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tasmota32.bin",
+            "offset": 412596,
+            "additionalContext": "DER"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "iotruth:publicKey",
+          "value": "EC secp256r1 256"
+        }
+      ]
+    }
+  ]
+}

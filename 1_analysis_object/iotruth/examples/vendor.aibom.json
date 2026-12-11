@@ -1,0 +1,6 @@
+{
+  "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
+  "metadata": {"properties": [{"name": "note", "value": "Hypothetical model entry, used to demonstrate integrity-claim checking. Tasmota ships no such model."}]},
+  "components": [{"type": "machine-learning-model", "name": "wake-word (hypothetical)",
+    "properties": [{"name": "integrity", "value": "Ed25519 signature"}]}]
+}
