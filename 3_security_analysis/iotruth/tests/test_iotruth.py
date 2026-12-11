@@ -183,3 +183,39 @@ def test_algorithm_names():
     assert check.normalise_algorithm("AES-256-GCM") == {"AES", "AES-GCM"}
     assert check.normalise_algorithm("ECDSA-P256") == {"ECC-P-256"}
     assert check.normalise_algorithm("SHA-1") == {"SHA-1"}
+
+
+# -- post-freeze additions -------------------------------------------------------------------------
+
+def _raw(data: bytes):
+    return image.Image("t", "raw", "unknown", data, [image.Segment(0, 0, data, "raw")])
+
+
+def test_ct_ghash_masks_any_order_within_window():
+    from iotruth import ext_ct
+    masks = struct.pack("<4I", 0x44444444, 0x88888888, 0x11111111, 0x22222222)
+    assert len(ext_ct.scan(_raw(b"\0" * 64 + masks + b"\0" * 64))) == 1
+    spread = struct.pack("<I", 0x11111111) + b"\x01" * 400 + struct.pack("<3I", 0x22222222, 0x44444444, 0x88888888)
+    assert ext_ct.scan(_raw(spread)) == []          # too far apart
+    assert ext_ct.scan(_raw(masks[:12] + b"\0" * 64)) == []   # only three masks
+
+
+def test_library_names_ignore_case():
+    from iotruth import libid
+    assert libid.name_libraries(b"..internal bearssl error in mul()..") == {"BearSSL": "string"}
+    assert libid.name_libraries(b"nothing here") == {}
+
+
+def test_sbom_with_too_few_libraries():
+    inv = {"SHA-256": {"verdict": "CONFIRMED", "implementations_min": 3, "evidence": []}}
+    sbom = {"components": [{"name": "mbedtls"}]}
+    f = check.check(inv, [], [], [], {}, sbom=sbom)
+    assert any(x["rule"] == "sbom-too-few-crypto-libraries" for x in f)
+    sbom3 = {"components": [{"name": "mbedtls"}, {"name": "bearssl"}, {"name": "wpa_supplicant"}]}
+    assert not any(x["rule"] == "sbom-too-few-crypto-libraries" for x in check.check(inv, [], [], [], {}, sbom=sbom3))
+
+
+def test_wilson_interval():
+    from iotruth.claims_eval import wilson
+    lo, hi = wilson(19, 21)
+    assert 0.6 < lo < 0.8 and 0.95 < hi <= 1.0

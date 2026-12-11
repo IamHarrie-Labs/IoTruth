@@ -28,6 +28,8 @@ if [ "${1:-}" = "--full" ]; then
   "$VPY" "$ROOT/2_preprocess/iotruth/fetch_corpus.py" "$OBJ/corpus.json" "$DATA"
   "$VPY" "$ROOT/2_preprocess/iotruth/fetch_baseline.py" "$DATA"
   cd "$SRC" && "$VPY" -m iotruth eval "$OBJ/corpus.json" --data "$DATA" --out "$OUT/evaluation"
+  "$VPY" -m iotruth claims "$OBJ/corpus.json" --data "$DATA" --out "$OUT/evaluation"
+  "$VPY" -m iotruth ext-eval "$OUT/evaluation/results.json" --data "$DATA" --out "$OUT/evaluation"
 else
   "$VPY" "$ROOT/2_preprocess/iotruth/fetch_corpus.py" "$OBJ/sample.json" "$DATA"
   cd "$SRC" && "$VPY" -m iotruth analyze "$DATA/v16.0.0/tasmota32.bin" \

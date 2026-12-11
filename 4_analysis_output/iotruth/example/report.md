@@ -9,6 +9,7 @@
 | Algorithm | Verdict | Copies (at least) | Signals | Linked by |
 |---|---|---|---|---|
 | AES | CONFIRMED | 3 | table | BearSSL, Bluetooth stack, LTO partition, wpa_supplicant |
+| AES-GCM | NEEDS_REVIEW | 1 | literal | LTO partition |
 | ECC | REFERENCED | 0 | reference | - |
 | ECC-P-256 | CONFIRMED | 2 | reference, table | BearSSL |
 | ECC-P-384 | CONFIRMED | 1 | table | BearSSL |
@@ -22,8 +23,8 @@
 ## Completeness against the build
 
 - Algorithms the linker map shows as implemented: 8
-- Recovered from the stripped image: 7 (88%)
-- Missed: AES-GCM
+- Recovered from the stripped image: 8 (100%)
+- Missed: none
 - No software implementation (ROM or hardware): none
 
 ## Certificates
@@ -38,6 +39,7 @@
 | high | CONFIRMED | deprecated-primitive | MD5 | MD5 is shipped. Linked by: BearSSL, wpa_supplicant. Check whether a protocol such as WPA2 requires it. |
 | high | CONFIRMED | matter-test-credential | 1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev PAI 0xFFF1 no PID | Matter development/test attestation certificate (test vendor ID range) shipped in firmware. |
 | high | CONFIRMED | matter-test-credential | 1.3.6.1.4.1.37244.2.2=8000,1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev DAC 0xFFF1/0x8000 | Matter development/test attestation certificate (test vendor ID range) shipped in firmware. |
+| high | NEEDS_REVIEW | sbom-too-few-crypto-libraries | SHA-256 | SHA-256 is implemented at least 3 separate times, but the SBOM declares only 1 crypto library. |
 | high | CONFIRMED | undeclared-crypto | MD5 | MD5 is implemented in the image but missing from the declared CBOM. |
 | high | CONFIRMED | undeclared-crypto-library | mbedTLS | Crypto library mbedTLS is in the firmware (linker-map evidence) but not in the SBOM. |
 | high | CONFIRMED | undeclared-crypto-library | wpa_supplicant | Crypto library wpa_supplicant is in the firmware (linker-map evidence) but not in the SBOM. |
@@ -52,4 +54,3 @@
 | low | CONFIRMED | multiple-implementations | ECC-P-256 | At least 2 separate copies of ECC-P-256 constants: an upgrade or fix must reach each one. |
 | low | CONFIRMED | multiple-implementations | SHA-1 | At least 2 separate copies of SHA-1 constants: an upgrade or fix must reach each one. |
 | low | CONFIRMED | multiple-implementations | SHA-256 | At least 3 separate copies of SHA-256 constants: an upgrade or fix must reach each one. |
-| info | CONFIRMED | claim-supported-by-build | AES-GCM | 'AES-256-GCM' is declared and the linker map shows it shipped, although it has no constant tables to find in the stripped image. |

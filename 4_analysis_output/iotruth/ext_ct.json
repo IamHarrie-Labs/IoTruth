@@ -1,0 +1,397 @@
+{
+  "summary": {
+    "dev": {
+      "frozen": {
+        "TP": 13,
+        "FP": 0,
+        "FN": 2,
+        "precision": 1.0,
+        "recall": 0.867,
+        "f1": 0.929
+      },
+      "with_ext_ct": {
+        "TP": 14,
+        "FP": 0,
+        "FN": 1,
+        "precision": 1.0,
+        "recall": 0.933,
+        "f1": 0.966
+      },
+      "ext_hits_by_arch": {
+        "riscv": "0/1",
+        "xtensa": "1/1"
+      }
+    },
+    "heldout": {
+      "frozen": {
+        "TP": 132,
+        "FP": 5,
+        "FN": 21,
+        "precision": 0.964,
+        "recall": 0.863,
+        "f1": 0.91
+      },
+      "with_ext_ct": {
+        "TP": 144,
+        "FP": 5,
+        "FN": 9,
+        "precision": 0.966,
+        "recall": 0.941,
+        "f1": 0.954
+      },
+      "ext_hits_by_arch": {
+        "riscv": "0/9",
+        "xtensa": "12/12"
+      }
+    }
+  },
+  "images": {
+    "v16.0.0/tasmota32": {
+      "split": "dev",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 8,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN": 2
+      }
+    },
+    "v16.0.0/tasmota32c3": {
+      "split": "dev",
+      "arch": "riscv",
+      "hits": 0,
+      "counts": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 1,
+        "TN-invisible": 1
+      }
+    },
+    "v16.0.0/tasmota32s2": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 8,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN": 2
+      }
+    },
+    "v16.0.0/tasmota32s3": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 7,
+        "TN": 3
+      },
+      "frozen": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 2,
+        "TN-invisible": 1
+      }
+    },
+    "v16.0.0/tasmota32c2": {
+      "split": "heldout",
+      "arch": "riscv",
+      "hits": 0,
+      "counts": {
+        "TP": 7,
+        "FN": 1,
+        "TN": 1
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN": 1
+      }
+    },
+    "v16.0.0/tasmota32c5": {
+      "split": "heldout",
+      "arch": "riscv",
+      "hits": 0,
+      "counts": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 3
+      },
+      "frozen": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 2,
+        "TN-invisible": 1
+      }
+    },
+    "v16.0.0/tasmota32c6": {
+      "split": "heldout",
+      "arch": "riscv",
+      "hits": 0,
+      "counts": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 1,
+        "TN-invisible": 1
+      }
+    },
+    "v16.0.0/tasmota32c61": {
+      "split": "heldout",
+      "arch": "riscv",
+      "hits": 0,
+      "counts": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 1,
+        "TN-invisible": 1
+      }
+    },
+    "v16.0.0/tasmota32p4": {
+      "split": "heldout",
+      "arch": "riscv",
+      "hits": 0,
+      "counts": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 3
+      },
+      "frozen": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 2,
+        "TN-invisible": 1
+      }
+    },
+    "v16.0.0/tasmota32solo1": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 8,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN": 2
+      }
+    },
+    "v16.0.0/tasmota32-bluetooth": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 8,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN": 2
+      }
+    },
+    "v16.0.0/tasmota32-webcam": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 8,
+        "TN": 3
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN-invisible": 2,
+        "TN": 1
+      }
+    },
+    "v16.0.0/tasmota32-lvgl": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 8,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN": 2
+      }
+    },
+    "v16.0.0/tasmota32-safeboot": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 6,
+        "TN": 2,
+        "FP": 2
+      },
+      "frozen": {
+        "TP": 5,
+        "FN": 1,
+        "TN": 2,
+        "FP": 2
+      }
+    },
+    "v16.0.0/tasmota32c3-safeboot": {
+      "split": "heldout",
+      "arch": "riscv",
+      "hits": 0,
+      "counts": {
+        "TP": 3,
+        "FN": 1,
+        "TN": 2,
+        "FP": 3
+      },
+      "frozen": {
+        "TP": 3,
+        "FN": 1,
+        "TN": 1,
+        "FP": 3,
+        "TN-invisible": 1
+      }
+    },
+    "v16.0.0/tasmota32-zbbrdgpro": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 8,
+        "TN": 3
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN-invisible": 2,
+        "TN": 1
+      }
+    },
+    "v15.0.1/tasmota32": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 8,
+        "TN": 1
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN-invisible": 1
+      }
+    },
+    "v15.0.1/tasmota32c3": {
+      "split": "heldout",
+      "arch": "riscv",
+      "hits": 0,
+      "counts": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 6,
+        "FN": 1,
+        "TN-invisible": 2
+      }
+    },
+    "v15.0.1/tasmota32s3": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 7,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 6,
+        "FN": 1,
+        "TN-invisible": 2
+      }
+    },
+    "v15.6.0/tasmota32": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 8,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN": 2
+      }
+    },
+    "v15.6.0/tasmota32c3": {
+      "split": "heldout",
+      "arch": "riscv",
+      "hits": 0,
+      "counts": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 1,
+        "TN-invisible": 1
+      }
+    },
+    "v15.2.0/tasmota32": {
+      "split": "heldout",
+      "arch": "xtensa",
+      "hits": 1,
+      "counts": {
+        "TP": 8,
+        "TN": 1
+      },
+      "frozen": {
+        "TP": 7,
+        "FN": 1,
+        "TN-invisible": 1
+      }
+    },
+    "v15.2.0/tasmota32c3": {
+      "split": "heldout",
+      "arch": "riscv",
+      "hits": 0,
+      "counts": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 2
+      },
+      "frozen": {
+        "TP": 6,
+        "FN": 1,
+        "TN": 1,
+        "TN-invisible": 1
+      }
+    }
+  }
+}

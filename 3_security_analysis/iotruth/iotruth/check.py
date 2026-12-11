@@ -25,7 +25,9 @@ ALIASES = [
 ]
 LIB_ALIASES = {"mbedtls": "mbedTLS", "mbed tls": "mbedTLS", "mbed-tls": "mbedTLS", "bearssl": "BearSSL",
                "wolfssl": "wolfSSL", "openssl": "OpenSSL", "wpa_supplicant": "wpa_supplicant",
-               "wpa-supplicant": "wpa_supplicant", "tinycrypt": "tinycrypt"}
+               "wpa-supplicant": "wpa_supplicant", "tinycrypt": "tinycrypt", "wolfcrypt": "wolfSSL",
+               "nimble": "Bluetooth stack", "bluedroid": "Bluetooth stack", "bluetooth": "Bluetooth stack",
+               "esp_wifi": "Wi-Fi blob", "esp-wifi": "Wi-Fi blob", "net80211": "Wi-Fi blob"}
 
 
 def normalise_algorithm(name: str) -> set[str]:
@@ -121,6 +123,13 @@ def check(inventory: dict, certs: list, keys: list, tls: list[str], libraries: d
                 findings.append(_f("undeclared-crypto-library", "high",
                                    "CONFIRMED" if how == "linker-map" else "NEEDS_REVIEW", lib,
                                    f"Crypto library {lib} is in the firmware ({how} evidence) but not in the SBOM."))
+        n_impl, prim = max(((r.get("implementations_min", 0), p) for p, r in inventory.items()
+                            if r.get("verdict") == "CONFIRMED"), default=(0, ""))
+        if declared_libs and n_impl > len(declared_libs):
+            findings.append(_f("sbom-too-few-crypto-libraries", "high", "NEEDS_REVIEW", prim,
+                               f"{prim} is implemented at least {n_impl} separate times, but the SBOM declares only "
+                               f"{len(declared_libs)} crypto librar{'y' if len(declared_libs) == 1 else 'ies'}.",
+                               _offs(inventory, prim)))
 
     # -- policy -------------------------------------------------------------
     for p, sev in DEPRECATED.items():

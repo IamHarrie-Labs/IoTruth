@@ -1,6 +1,6 @@
 {
   "image": {
-    "path": "tasmota32.bin",
+    "path": "../../corpus_data/v16.0.0/tasmota32.bin",
     "sha256": "977fd69e58cbae01b8298dade7e7a30eefa5ac5c58b06e021ee63618bfc9add6",
     "format": "esp-app",
     "arch": "xtensa",
@@ -943,6 +943,37 @@
       ],
       "evidence_count": 4,
       "meta": {}
+    },
+    "AES-GCM": {
+      "primitive": "AES-GCM",
+      "verdict": "NEEDS_REVIEW",
+      "implementations_min": 1,
+      "signals": [
+        "literal"
+      ],
+      "evidence": [
+        {
+          "kind": "literal",
+          "detail": "ct-ghash: bmul32 masks",
+          "file_off": 1220836,
+          "vaddr": "0x4014a0e4",
+          "length": 16,
+          "library": "LTO partition",
+          "object": "ccbWt2YX.ltrans17.ltrans.o",
+          "attribution": "lto-unattributable"
+        }
+      ],
+      "evidence_count": 1,
+      "meta": {
+        "kind": "ae",
+        "functions": [
+          "encrypt",
+          "decrypt",
+          "tag"
+        ],
+        "quantum": "secure(128+)",
+        "status": "approved"
+      }
     }
   },
   "certificates": [
@@ -1002,6 +1033,7 @@
     ],
     "found": [
       "AES",
+      "AES-GCM",
       "ECC-P-256",
       "ECC-P-384",
       "ECC-P-521",
@@ -1009,10 +1041,8 @@
       "SHA-1",
       "SHA-256"
     ],
-    "missed": [
-      "AES-GCM"
-    ],
-    "ratio": 0.875,
+    "missed": [],
+    "ratio": 1.0,
     "no_software_implementation": {},
     "compiled_but_discarded": [
       "ChaCha20",
@@ -1028,32 +1058,7 @@
         "wpa_supplicant"
       ]
     },
-    "ECC-P-256": {
-      "status": "core-linked",
-      "libraries": [
-        "BearSSL"
-      ]
-    },
-    "AES-CCM": {
-      "status": "core-linked",
-      "libraries": [
-        "BearSSL",
-        "Wi-Fi blob",
-        "wpa_supplicant"
-      ]
-    },
-    "SHA-256": {
-      "status": "core-linked",
-      "libraries": [
-        "BearSSL",
-        "bootloader_support",
-        "libesp_app_format.a",
-        "libesp_partition.a",
-        "mbedTLS",
-        "wpa_supplicant"
-      ]
-    },
-    "AES-GCM": {
+    "ECC": {
       "status": "core-linked",
       "libraries": [
         "BearSSL"
@@ -1076,7 +1081,32 @@
         "wpa_supplicant"
       ]
     },
-    "ECC": {
+    "SHA-256": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL",
+        "bootloader_support",
+        "libesp_app_format.a",
+        "libesp_partition.a",
+        "mbedTLS",
+        "wpa_supplicant"
+      ]
+    },
+    "AES-CCM": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL",
+        "Wi-Fi blob",
+        "wpa_supplicant"
+      ]
+    },
+    "AES-GCM": {
+      "status": "core-linked",
+      "libraries": [
+        "BearSSL"
+      ]
+    },
+    "ECC-P-256": {
       "status": "core-linked",
       "libraries": [
         "BearSSL"
@@ -1090,13 +1120,13 @@
         "wolfSSL"
       ]
     },
-    "ECC-P-384": {
+    "ECC-P-521": {
       "status": "core-linked",
       "libraries": [
         "BearSSL"
       ]
     },
-    "ECC-P-521": {
+    "ECC-P-384": {
       "status": "core-linked",
       "libraries": [
         "BearSSL"
@@ -1175,6 +1205,20 @@
       "subject": "1.3.6.1.4.1.37244.2.2=8000,1.3.6.1.4.1.37244.2.1=FFF1,CN=Matter Dev DAC 0xFFF1/0x8000",
       "message": "Matter development/test attestation certificate (test vendor ID range) shipped in firmware.",
       "offsets": [
+        411532
+      ]
+    },
+    {
+      "rule": "sbom-too-few-crypto-libraries",
+      "severity": "high",
+      "verdict": "NEEDS_REVIEW",
+      "subject": "SHA-256",
+      "message": "SHA-256 is implemented at least 3 separate times, but the SBOM declares only 1 crypto library.",
+      "offsets": [
+        67612,
+        67612,
+        67644,
+        67644,
         411532
       ]
     },
@@ -1337,15 +1381,7 @@
         67644,
         411532
       ]
-    },
-    {
-      "rule": "claim-supported-by-build",
-      "severity": "info",
-      "verdict": "CONFIRMED",
-      "subject": "AES-GCM",
-      "message": "'AES-256-GCM' is declared and the linker map shows it shipped, although it has no constant tables to find in the stripped image.",
-      "offsets": []
     }
   ],
-  "runtime_seconds": 13.28
+  "runtime_seconds": 6.42
 }

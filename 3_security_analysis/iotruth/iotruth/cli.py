@@ -2,6 +2,10 @@
 
   python -m iotruth analyze firmware.bin [--map build.map] [--cbom c.json] [--sbom s.json] [--aibom a.json] --out DIR
   python -m iotruth eval corpus.json --data DIR --out DIR
+  python -m iotruth claims corpus.json --data DIR --out DIR      (seeded-misstatement benchmark)
+  python -m iotruth ext-eval results.json --data DIR --out DIR   (post-freeze AES-GCM extension)
+
+  analyze --fail-on high   exits 2 when a finding at that severity or worse is CONFIRMED (CI gate)
 """
 from __future__ import annotations
 
@@ -11,20 +15,22 @@ import time
 from pathlib import Path
 
 from . import cbom as cbom_mod
-from . import certs, check, detect, fuse, image, truth
+from . import certs, check, detect, ext_ct, fuse, image, libid, truth
 
 
 def analyze(path: str, map_path: str | None = None, declared_cbom: dict | None = None, sbom: dict | None = None,
             aibom: dict | None = None) -> dict:
     t0 = time.time()
     img = image.load(path)
-    evidence = detect.run_all(img)
+    evidence = detect.run_all(img) + ext_ct.scan(img)      # ext_ct: post-freeze AES-GCM rule
     cert_list = certs.find_certificates(img)
     keys = certs.find_private_keys(img)
     inventory = fuse.fuse(evidence, cert_list)
     tls = [s for e in evidence if e.kind == "tls" for s in e.extra.get("suites", [])]
     libraries = {e.primitive[4:]: "string" for e in evidence
                  if e.kind == "string" and e.primitive[4:] not in ("ESP-IDF",)}
+    for lib, how in libid.name_libraries(img.data).items():   # post-freeze, case-insensitive names
+        libraries.setdefault(lib, how)
     result = {"image": image.describe(img), "inventory": inventory, "certificates": cert_list,
               "private_keys": keys, "tls_suites": sorted(set(tls))}
     truth_inv = None
@@ -106,10 +112,20 @@ def main(argv=None) -> int:
     a.add_argument("--sbom")
     a.add_argument("--aibom")
     a.add_argument("--out", default="results")
+    a.add_argument("--fail-on", choices=["critical", "high", "medium", "low"],
+                   help="exit 2 if a CONFIRMED finding is at this severity or worse")
     e = sub.add_parser("eval", help="score the detector against build truth over a corpus")
     e.add_argument("manifest")
     e.add_argument("--data", required=True)
     e.add_argument("--out", default="results")
+    c = sub.add_parser("claims", help="seeded-misstatement benchmark for the claim checker")
+    c.add_argument("manifest")
+    c.add_argument("--data", required=True)
+    c.add_argument("--out", default="results")
+    x = sub.add_parser("ext-eval", help="re-score a frozen run with the post-freeze AES-GCM extension")
+    x.add_argument("results")
+    x.add_argument("--data", required=True)
+    x.add_argument("--out", default="results")
     args = ap.parse_args(argv)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -125,6 +141,21 @@ def main(argv=None) -> int:
         if r.get("completeness") and r["completeness"]["ratio"] is not None:
             print(f"completeness against linker map: {r['completeness']['ratio']:.0%}")
         print(f"wrote {out}/report.md, findings.json, cbom.cdx.json in {r['runtime_seconds']}s")
+        if args.fail_on:
+            order = ["critical", "high", "medium", "low"]
+            worst = order[: order.index(args.fail_on) + 1]
+            hits = [f for f in r["findings"] if f["severity"] in worst and f["verdict"] == "CONFIRMED"]
+            if hits:
+                print(f"FAIL: {len(hits)} confirmed finding(s) at severity {args.fail_on} or worse")
+                return 2
+        return 0
+    if args.cmd == "claims":
+        from .claims_eval import run as run_claims
+        run_claims(args.manifest, args.data, out)
+        return 0
+    if args.cmd == "ext-eval":
+        from .ext_ct import evaluate
+        print(json.dumps(evaluate(args.results, args.data, out), indent=2))
         return 0
     from .corpus_eval import run
     run(args.manifest, args.data, out)

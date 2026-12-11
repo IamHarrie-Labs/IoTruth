@@ -64,9 +64,12 @@ them (see `3_security_analysis/iotruth/FROZEN.json`), and then downloaded 21 mor
 
 | Method | Precision | Recall | F1 |
 |---|---|---|---|
-| **IoTruth** | **0.964** | **0.863** | **0.910** |
+| **IoTruth** (rules frozen before testing) | **0.964** | **0.863** | **0.910** |
+| IoTruth + AES-GCM rule added afterwards* | 0.966 | 0.941 | 0.954 |
 | findcrypt YARA rules (the usual tool) | 0.973 | 0.477 | 0.640 |
 | Searching for algorithm names as text | 0.544 | 0.484 | 0.512 |
+
+\* Added after the test, so it is not a fair "unseen" result; see [Where it is blind](#where-it-is-blind).
 
 *Precision*: when it says something is there, how often it is. *Recall*: of the things that are there, how many it
 finds. *F1* combines the two; 1.0 is perfect.
@@ -77,6 +80,26 @@ Blowfish), findcrypt performs almost as well, with an F1 of 0.980 against our 1.
 scanner for classic constants. It's the added curve coverage, checking vendor lists against actual findings, and
 comparing everything against build output.
 
+### Does it catch false claims?
+
+Finding crypto is only half the job. The other half is checking what a vendor *says*. So for each of the 21 builds
+we wrote an honest crypto list and software list from the build's own record, then planted one mistake at a time:
+458 planted mistakes in total. IoTruth only got the firmware file, like an outside auditor would.
+
+| Test | IoTruth | Using findcrypt | Using name search |
+|---|---|---|---|
+| Honest lists with **no false accusation** | **19 of 21** | 2 of 21 | 0 of 21 |
+| Listed algorithm that was never shipped | 91% caught | 94% | 83% |
+| Shipped algorithm left off the list (ones with fingerprints) | 84% caught (93% with the AES-GCM rule) | 39% | 40% |
+| Crypto library left off the software list | 16% caught | n/a | n/a |
+
+The first row matters most. A checker that accuses honest vendors is useless in practice.
+
+The last row is an honest limit, and it leads to our main recommendation. From the firmware alone, most libraries
+leave no name behind (only BearSSL does). With the build's linker map, every library is named. **So a crypto list
+should come with its linker map.** It costs the vendor nothing and reveals no source code. Full results are in
+[`4_analysis_output/iotruth/claims.md`](4_analysis_output/iotruth/claims.md).
+
 ## What we found
 
 ### One device, many crypto libraries
@@ -85,6 +108,15 @@ comparing everything against build output.
 
 Each of the 21 builds contained between 3 and 5 independent cryptography libraries, with an average of 4.5. If one has
 a flaw or needs an upgrade for the quantum era, fixing "the TLS library" won't address the others.
+
+The set also changes between releases while the list of algorithms stays the same: wolfSSL is in v15.0.1 and gone
+by v15.2.0, and a Bluetooth crypto stack appears in v15.6.0. That is why a product should be re-checked on every
+update, not once.
+
+### No post-quantum crypto yet
+
+None of the 21 builds contains ML-KEM or ML-DSA. All their public-key crypto is RSA and elliptic curves, which
+quantum computers are expected to break.
 
 ### Test certificates in shipped builds
 
@@ -99,6 +131,12 @@ list alone. Finding the same certificates in a product claiming certification wo
 All 21 missed detections involved the same algorithm: AES-GCM. The firmware uses a "constant-time" implementation,
 which relies on ordinary arithmetic instead of table lookups. This helps protect against attackers who measure
 execution time, but it also means there are no table values for our scanner to find.
+
+It turned out not to be completely invisible. That code always uses four bit masks (`0x11111111`, `0x22222222`,
+`0x44444444`, `0x88888888`), and on Xtensa chips they sit together in memory. We added a rule for them, taken
+from the library's public source, **after** the test. It finds AES-GCM in all 12 Xtensa builds and none of the 9
+RISC-V builds. Because we wrote it after seeing the misses, we report it separately and never mix it into the
+frozen score (`3_security_analysis/iotruth/iotruth/ext_ct.py`).
 
 We also had 5 false alarms, all from two stripped-down recovery builds. The curve numbers are present in those files,
 but the compiler's optimiser removed every name from the map. This means the answer key can't confirm the findings. We
@@ -125,6 +163,13 @@ python -m iotruth analyze firmware.bin --cbom vendor.cbom.json --sbom vendor.sbo
 Add `--aibom file.json` to check model claims, or `--map build.map` if you have the linker map and want to measure
 how much was found.
 
+**As a release gate.** `--fail-on high` makes the command exit with code 2 when a confirmed finding is high severity
+or worse, so a build pipeline can stop a firmware release whose crypto list doesn't match what was built:
+
+```yaml
+- run: python -m iotruth analyze build/firmware.bin --map build/firmware.map --cbom cbom.json --sbom sbom.json --out iotruth --fail-on high
+```
+
 You get three files: `report.md` (for people), `findings.json` (for scripts) and `cbom.cdx.json` (a CycloneDX 1.6
 CBOM with the byte position of every item).
 
@@ -137,6 +182,7 @@ Here are real findings from the quick run. The vendor lists it is checked agains
 |---|---|
 | `undeclared-crypto-library`: mbedTLS | The firmware contains this library, but the software list doesn't mention it. |
 | `undeclared-crypto`: MD5 | A broken algorithm is inside and wasn't listed. |
+| `sbom-too-few-crypto-libraries` | SHA-256 is built in at least 3 separate times, but the software list names only 1 crypto library. |
 | `phantom-claim`: ChaCha20 | It's on the list, but the build threw the code away. It never shipped. |
 | `matter-test-credential` | A development certificate is in the image. |
 | `quantum-vulnerable-public-key` | Only public-key methods that a quantum computer could break were found. |
@@ -167,15 +213,17 @@ The repository follows the four stages of the SafeIoT pipeline.
 | `paper/` | the write-up |
 | `docs/sketches/` | the drawings on this page, and the script that draws them |
 
-Works on ESP32-family firmware, both Xtensa and RISC-V chips. Module-by-module notes are in
-[`3_security_analysis/iotruth/README.md`](3_security_analysis/iotruth/README.md).
+Works on ESP32-family firmware, both Xtensa and RISC-V chips. Module-by-module notes, and how to add new chips,
+BOM formats, rules and test firmware, are in [`3_security_analysis/iotruth/README.md`](3_security_analysis/iotruth/README.md).
 
 ## Limitations
 
 - All the evaluation firmware comes from one project (Tasmota). Its builds share code, so results may differ on
   other vendors' firmware.
 - Finding an algorithm doesn't prove the device ever uses it.
-- Hardware encryption, code stored in the chip's ROM, and constant-time code can't be seen in the file.
+- Hardware encryption and code stored in the chip's ROM can't be seen in the file. Constant-time AES-GCM is only
+  found on Xtensa chips.
+- Without the linker map, most crypto libraries can't be named.
 - Encrypted firmware can't be analysed.
 - RSA has no distinctive numbers, so it is only reported as "referenced".
 
