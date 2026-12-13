@@ -1,0 +1,120 @@
+{
+  "bootstrap_by_release": {
+    "clusters": 4,
+    "precision_ci95": [
+      0.948,
+      1.0
+    ],
+    "recall_ci95": [
+      0.862,
+      0.867
+    ]
+  },
+  "bootstrap_by_chip": {
+    "clusters": 9,
+    "precision_ci95": [
+      0.924,
+      1.0
+    ],
+    "recall_ci95": [
+      0.849,
+      0.87
+    ]
+  },
+  "configurations": {
+    "distinct": 13,
+    "sizes": [
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "one_per_configuration": {
+      "precision": 0.941,
+      "recall": 0.86
+    },
+    "macro_over_configurations": {
+      "precision": 0.94,
+      "recall": 0.855
+    },
+    "members": [
+      [
+        "v16.0.0/tasmota32s2",
+        "v16.0.0/tasmota32-lvgl"
+      ],
+      [
+        "v16.0.0/tasmota32s3",
+        "v16.0.0/tasmota32c5"
+      ],
+      [
+        "v16.0.0/tasmota32c2"
+      ],
+      [
+        "v16.0.0/tasmota32c6",
+        "v16.0.0/tasmota32c61",
+        "v15.6.0/tasmota32c3"
+      ],
+      [
+        "v16.0.0/tasmota32p4"
+      ],
+      [
+        "v16.0.0/tasmota32solo1",
+        "v16.0.0/tasmota32-bluetooth",
+        "v15.6.0/tasmota32"
+      ],
+      [
+        "v16.0.0/tasmota32-webcam",
+        "v16.0.0/tasmota32-zbbrdgpro"
+      ],
+      [
+        "v16.0.0/tasmota32-safeboot"
+      ],
+      [
+        "v16.0.0/tasmota32c3-safeboot"
+      ],
+      [
+        "v15.0.1/tasmota32"
+      ],
+      [
+        "v15.0.1/tasmota32c3",
+        "v15.0.1/tasmota32s3"
+      ],
+      [
+        "v15.2.0/tasmota32"
+      ],
+      [
+        "v15.2.0/tasmota32c3"
+      ]
+    ]
+  },
+  "claims_bootstrap_by_chip": {
+    "phantom": [
+      0.862,
+      0.951
+    ],
+    "omission (has constants, in software)": [
+      0.822,
+      0.85
+    ],
+    "honest-cbom": [
+      0.842,
+      1.0
+    ]
+  },
+  "ext_ct_negative_control": {
+    "random_bytes": 268435456,
+    "random_hits": 0,
+    "files": 1670,
+    "file_bytes": 839743020,
+    "file_hits": []
+  }
+}

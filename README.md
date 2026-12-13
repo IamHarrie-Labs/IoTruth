@@ -216,8 +216,22 @@ The repository follows the four stages of the SafeIoT pipeline.
 Works on ESP32-family firmware, both Xtensa and RISC-V chips. Module-by-module notes, and how to add new chips,
 BOM formats, rules and test firmware, are in [`3_security_analysis/iotruth/README.md`](3_security_analysis/iotruth/README.md).
 
+## Are the results just repeated builds?
+
+The 21 test builds share code, so we checked this three ways (`4_analysis_output/iotruth/robustness.json`,
+`python -m iotruth robustness`):
+
+- **Resampling whole chip families**, not single builds (9 families, 10,000 draws): precision 0.924 to 1.0,
+  recall 0.849 to 0.870.
+- **Distinct crypto builds.** The 21 builds reduce to 13 distinct crypto set-ups. Scoring one build per set-up gives
+  precision 0.941 and recall 0.860, close to the full result.
+- **False alarms from the AES-GCM rule.** It fired zero times on 256 MB of random data and on 1,670 unrelated
+  Windows and Python program files (840 MB).
+
 ## Limitations
 
+- IoTruth is built for crypto (CBOM) checks. Its AI-BOM checks are simple rules; it does not pull AI models out of
+  firmware.
 - All the evaluation firmware comes from one project (Tasmota). Its builds share code, so results may differ on
   other vendors' firmware.
 - Finding an algorithm doesn't prove the device ever uses it.

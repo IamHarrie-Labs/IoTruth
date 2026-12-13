@@ -126,6 +126,11 @@ def main(argv=None) -> int:
     x.add_argument("results")
     x.add_argument("--data", required=True)
     x.add_argument("--out", default="results")
+    b = sub.add_parser("robustness", help="cluster bootstrap, distinct configurations, AES-GCM rule negative control")
+    b.add_argument("results")
+    b.add_argument("--claims")
+    b.add_argument("--control", nargs="*", default=[])
+    b.add_argument("--out", default="results")
     args = ap.parse_args(argv)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -152,6 +157,10 @@ def main(argv=None) -> int:
     if args.cmd == "claims":
         from .claims_eval import run as run_claims
         run_claims(args.manifest, args.data, out)
+        return 0
+    if args.cmd == "robustness":
+        from .robustness import run as run_rob
+        print(json.dumps(run_rob(args.results, args.claims, args.control, out), indent=2))
         return 0
     if args.cmd == "ext-eval":
         from .ext_ct import evaluate

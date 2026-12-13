@@ -219,3 +219,15 @@ def test_wilson_interval():
     from iotruth.claims_eval import wilson
     lo, hi = wilson(19, 21)
     assert 0.6 < lo < 0.8 and 0.95 < hi <= 1.0
+
+
+def test_robustness_cluster_bootstrap_and_configs():
+    from iotruth import robustness
+    mk = lambda i, chip, tp, fn: {"id": f"r/{i}", "chip": chip, "stacks": ["bearssl"],
+                                  "scores": {"iotruth": {"counts": {"TP": tp, "FN": fn},
+                                                         "rows": [{"primitive": "AES", "truth": "core-linked"}]}}}
+    ims = [mk(1, "esp32", 9, 1), mk(2, "esp32", 9, 1), mk(3, "c3", 8, 2)]
+    b = robustness.cluster_bootstrap(ims, lambda im: im["chip"], n=200)
+    assert b["clusters"] == 2 and 0.8 <= b["recall_ci95"][0] <= b["recall_ci95"][1] <= 0.9
+    c = robustness.configurations(ims)
+    assert c["distinct"] == 1 and c["sizes"] == [3]
