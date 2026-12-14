@@ -2,6 +2,8 @@
 
 **SafeIoT Hackathon, Track 2 (SBOM / CBOM / AI-BOM verification)**
 
+**Watch the pitch:** https://youtu.be/PbL7b1Ozeq4 · **Slides:** [`submission/IoTruth pitch deck.pptx`](submission/IoTruth%20pitch%20deck.pptx) · **Paper:** [`paper/main.pdf`](paper/main.pdf) · **Demo clip:** [`submission/demo-terminal.mp4`](submission/demo-terminal.mp4)
+
 Smart-device makers are now being asked to say which cryptography their products contain. IoTruth is an attempt to
 answer a simple question about those statements: can someone outside the company check them? It reads the compiled
 firmware of a device, finds the cryptography inside, and shows where the maker's own list disagrees with the file.
@@ -237,6 +239,7 @@ The repository follows the four stages of the SafeIoT pipeline.
 | `4_analysis_output/iotruth/` | evaluation results and an example run |
 | `pipeline_harness/iotruth/` | the single command that runs everything |
 | `paper/` | the write-up |
+| `submission/` | pitch slides, the demo clip and the evidence image from the video |
 | `docs/sketches/` | the drawings on this page, and the script that draws them |
 
 IoTruth works on ESP32-family firmware, both Xtensa and RISC-V chips. Module-by-module notes, and how to add new
